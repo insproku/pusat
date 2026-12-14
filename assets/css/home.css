@@ -721,3 +721,14 @@ body.home-page h6 { line-height: 1.5; }
     padding-top: 190px !important;
   }
 }
+/* KHUSUS JUDUL HERO BAHASA INGGRIS */
+html[lang="en"] .ip-hero-slider h1 {
+    transform: translateY(80px);
+}
+
+/* Tampilan ponsel */
+@media (max-width: 767px) {
+    html[lang="en"] .ip-hero-slider h1 {
+        transform: translateY(65px);
+    }
+}
