@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/css/home.css">
   <script defer src="assets/js/config.js"></script>
   <script defer src="assets/js/main.js"></script>
-  <script defer src="assets/js/home-language.js"></script>
+  <script defer src="assets/js/home-language.js"></script>\n  <script defer src="assets/js/home-slider.js"></script>
 </head>
 <body class="home-page">
 <header class="site-header home-header">
@@ -38,7 +38,13 @@
 </header>
 
 <main>
-  <section class="ip-hero">
+  <section class="ip-hero ip-hero-slider" aria-label="Inspektur Properti">
+    <div class="ip-hero-slides" aria-hidden="true">
+      <div class="ip-hero-slide is-active" style="background-image:url('assets/images/hero-01.jpg')"></div>
+      <div class="ip-hero-slide" style="background-image:url('assets/images/hero-02.jpg')"></div>
+      <div class="ip-hero-slide" style="background-image:url('assets/images/hero-03.jpg')"></div>
+    </div>
+    <div class="ip-hero-shade"></div>
     <div class="ip-hero-copy">
       <p class="ip-kicker"><span></span> INSPEKSI PROPERTI INDEPENDEN</p>
       <h1>Kenali kondisi properti <em>sebelum Anda menerima.</em></h1>
@@ -49,17 +55,22 @@
       </div>
       <div class="ip-hero-assurance"><span class="ip-check">✓</span> Pemeriksaan objektif <i></i><span class="ip-check">✓</span> Temuan terdokumentasi</div>
     </div>
-    <div class="ip-hero-visual">
-      <div class="ip-photo-main" role="img" aria-label="Rumah modern dengan arsitektur kontemporer"></div>
-      <div class="ip-photo-inset">
-        <div class="ip-inset-icon">IP</div>
-        <div><b>Independent Property Check</b><span>INSPECT · DOCUMENT · REVIEW</span></div>
-      </div>
-      <div class="ip-visual-stamp"><span>BEFORE</span><b>YOU</b><span>ACCEPT</span></div>
-      <div class="ip-visual-caption">PROPERTY CONDITION / FIELD INSPECTION</div>
+    <div class="ip-hero-stats">
+      <div><strong>01</strong><span>INDEPENDEN</span></div>
+      <div><strong>02</strong><span>TERSTRUKTUR</span></div>
+      <div><strong>03</strong><span>TERDOKUMENTASI</span></div>
     </div>
+    <div class="ip-slider-controls" aria-label="Kontrol gambar">
+      <button type="button" class="ip-slider-prev" aria-label="Previous image">‹</button>
+      <div class="ip-slider-dots">
+        <button type="button" class="is-active" aria-label="Show image 1"></button>
+        <button type="button" aria-label="Show image 2"></button>
+        <button type="button" aria-label="Show image 3"></button>
+      </div>
+      <button type="button" class="ip-slider-next" aria-label="Next image">›</button>
+    </div>
+    <div class="ip-hero-caption">PROPERTY CONDITION / FIELD INSPECTION</div>
   </section>
-
   <section class="ip-proofbar" aria-label="Prinsip layanan">
     <div><span class="ip-proof-number">01</span><p><b>Independen</b><small>Fokus pada kepentingan pemilik properti</small></p></div>
     <div><span class="ip-proof-number">02</span><p><b>Terstruktur</b><small>Pemeriksaan berdasarkan ruang lingkup</small></p></div>
