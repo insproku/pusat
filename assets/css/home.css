@@ -705,64 +705,126 @@ body.home-page h5,
 body.home-page h6 { line-height: 1.5; }
 
 
-/* =====================================
-   FINAL FIX — HOMEPAGE HERO MOBILE
-   INDONESIA & ENGLISH
-===================================== */
 
-@media (max-width: 700px) {
+/* =========================================
+   FINAL HERO FIX — DESKTOP & MOBILE
+   ID / EN CONSISTENT
+========================================= */
 
-  /* Area hero mulai tepat di bawah navbar */
+/* DESKTOP */
+@media (min-width: 701px) {
   .ip-hero-slider {
-    height: auto !important;
-    min-height: 100svh !important;
-    padding: 112px 7vw 45px !important;
-    align-items: flex-start !important;
+    height: 100svh !important;
+    min-height: 680px !important;
+    padding: 125px 7vw 85px !important;
+    align-items: center !important;
   }
 
   .ip-hero-slider .ip-hero-copy {
     width: 100%;
+    max-width: 900px !important;
+    margin-top: 25px !important;
+  }
+
+  .ip-hero-slider h1,
+  html[lang="en"] .ip-hero-slider h1 {
+    max-width: 900px !important;
+    font-size: clamp(48px, 4.5vw, 76px) !important;
+    line-height: 1.12 !important;
+    margin: 20px 0 24px !important;
+    transform: none !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .ip-hero-slider {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+
+    height: auto !important;
+    min-height: 100svh !important;
+
+    /* Jarak dari bawah navbar */
+    padding: 108px 7vw 38px !important;
+  }
+
+  .ip-hero-slider .ip-hero-copy {
+    width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
   }
 
-  /* Judul kedua bahasa menggunakan jarak yang sama */
+  .ip-hero-slider .ip-kicker {
+    font-size: 9px !important;
+    line-height: 1.5 !important;
+    margin: 0 0 15px !important;
+  }
+
   .ip-hero-slider h1,
   html[lang="en"] .ip-hero-slider h1 {
-    transform: none !important;
-    margin: 18px 0 22px !important;
-    font-size: clamp(38px, 10vw, 56px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: clamp(36px, 9vw, 48px) !important;
     line-height: 1.12 !important;
+    margin: 0 0 20px !important;
+    transform: none !important;
   }
 
   .ip-hero-slider .ip-hero-lead {
-    margin-top: 0 !important;
     font-size: 13px !important;
     line-height: 1.7 !important;
+    margin: 0 !important;
   }
 
   .ip-hero-slider .ip-hero-actions {
-    margin-top: 24px !important;
-    gap: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 15px !important;
+    margin-top: 22px !important;
   }
 
-  /* Statistik tidak lagi melayang menimpa tombol */
+  .ip-hero-slider .ip-hero-assurance {
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    margin-top: 18px !important;
+    font-size: 9px !important;
+  }
+
+  /* Statistik turun ke bawah teks, tidak menimpa judul */
   .ip-hero-stats {
     position: relative !important;
     left: auto !important;
     right: auto !important;
+    top: auto !important;
     bottom: auto !important;
-    width: 100%;
+
+    width: 100% !important;
     margin: 30px 0 0 !important;
+    display: flex !important;
     justify-content: space-between !important;
     gap: 8px !important;
+    text-align: center !important;
+  }
+
+  .ip-hero-stats > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ip-hero-stats strong {
+    font-size: 25px !important;
+  }
+
+  .ip-hero-stats span {
+    font-size: 7px !important;
+    letter-spacing: .06em !important;
   }
 
   .ip-hero-caption {
-    position: relative !important;
-    right: auto !important;
-    bottom: auto !important;
-    margin: 14px 0 0 !important;
-    text-align: left !important;
+    display: none !important;
   }
 }
