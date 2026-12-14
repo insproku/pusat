@@ -721,14 +721,23 @@ body.home-page h6 { line-height: 1.5; }
     padding-top: 190px !important;
   }
 }
-/* KHUSUS JUDUL HERO BAHASA INGGRIS */
+/* HERO ENGLISH — FIX POSITION AND SPACING */
 html[lang="en"] .ip-hero-slider h1 {
-    transform: translateY(60px);
+    transform: none !important;
+    margin-top: 80px !important;
+    margin-bottom: 35px !important;
 }
 
-/* Tampilan ponsel */
+/* Pastikan paragraf mengikuti posisi judul */
+html[lang="en"] .ip-hero-slider h1 + p {
+    margin-top: 0 !important;
+}
+
+/* Mobile */
 @media (max-width: 767px) {
     html[lang="en"] .ip-hero-slider h1 {
-        transform: translateY(45px);
+        transform: none !important;
+        margin-top: 65px !important;
+        margin-bottom: 25px !important;
     }
 }
