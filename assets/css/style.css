@@ -1,0 +1,88 @@
+:root{--black:#171817;--gold:#c6a45c;--paper:#f7f6f2;--muted:#77736b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--black);font:16px 'DM Sans',sans-serif;line-height:1.65}header{display:flex;align-items:center;justify-content:space-between;padding:22px 6vw;border-bottom:1px solid #e5e0d5;background:#fff;gap:24px}.brand{font:700 13px Manrope;letter-spacing:.1em}.brand b{display:inline-grid;place-items:center;border:1px solid var(--gold);color:var(--gold);padding:8px;margin-right:8px}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}a{color:inherit;text-decoration:none}main{padding:9vh 9vw;min-height:70vh}h1{font:800 clamp(42px,6vw,72px)/1.08 Manrope;max-width:850px;letter-spacing:-.05em;margin:18px 0}h1 em{color:#a78343;font-style:normal}.eyebrow,small{color:#a78343;letter-spacing:.16em;font-size:10px;font-weight:700}.lead{font-size:18px;color:var(--muted);max-width:650px;margin-bottom:42px}.button,.cta{display:inline-block;background:var(--gold);color:#171817;padding:14px 20px;font-weight:700;font-size:13px;border:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:55px 0}.cards article,.price{background:white;border:1px solid #e5e0d5;padding:26px}.cards p,.price p{color:var(--muted);font-size:14px}.price{max-width:480px;margin:45px 0}.price h2{font:800 42px Manrope;margin:8px 0}.form{max-width:850px;background:#fff;padding:28px;border:1px solid #e5e0d5;display:grid;grid-template-columns:1fr 1fr;gap:16px}.form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700}.form input,.form select,.form textarea{padding:12px;border:1px solid #ddd;font:14px 'DM Sans'}.form .wide{grid-column:1/-1}.form button:disabled{opacity:.5}footer{background:var(--black);color:white;padding:35px 7vw;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}footer span,footer small{color:#aaa} @media(max-width:750px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}main{padding:60px 7vw}.cards{grid-template-columns:1fr}.form{grid-template-columns:1fr}.form .wide{grid-column:auto}}
+
+
+/* =========================================
+   INSPEKTUR PROPERTI — LOCAL TYPOGRAPHY
+   Place this file at: assets/css/style.css
+   Font files: assets/fonts/
+   ========================================= */
+@font-face {
+  font-family: "Michroma";
+  src: url("../fonts/Michroma-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Montserrat for all general text and form controls */
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Montserrat", sans-serif !important;
+}
+
+body {
+  font-weight: 400;
+}
+
+a,
+nav,
+.brand,
+.lead,
+p,
+li,
+label,
+small,
+.button,
+.cta,
+footer {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Michroma for headings throughout all pages */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.price h2 {
+  font-family: "Michroma", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.025em;
+}
+
+/* Keep headings readable at smaller screen sizes */
+h1 {
+  line-height: 1.25;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.45;
+}
+
+@media (max-width: 750px) {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    letter-spacing: -0.035em;
+  }
+}
