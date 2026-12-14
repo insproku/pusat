@@ -703,3 +703,21 @@ body.home-page h3,
 body.home-page h4,
 body.home-page h5,
 body.home-page h6 { line-height: 1.5; }
+/* HERO SPACING FIX */
+.ip-hero-slider {
+  padding-top: 190px !important;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .ip-hero-slider {
+    padding-top: 190px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 991px) {
+  .ip-hero-slider {
+    padding-top: 150px !important;
+  }
+}
