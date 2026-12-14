@@ -718,6 +718,6 @@ body.home-page h6 { line-height: 1.5; }
 /* Mobile */
 @media (max-width: 991px) {
   .ip-hero-slider {
-    padding-top: 150px !important;
+    padding-top: 190px !important;
   }
 }
