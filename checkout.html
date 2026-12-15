@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Checkout Inspektur Properti</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #111111;
+  --panel: #1b1b1b;
+  --gold: #c8a96b;
+  --gold-light: #e4cb91;
+  --white: #f5f2eb;
+  --muted: #aaa49a;
+  --border: rgba(200,169,107,.25);
+  --green: #65c995;
+  --red: #ed8585;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+
+.header {
+  padding: 24px 7%;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-family: 'Michroma', sans-serif;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+}
+
+.brand span {
+  display: block;
+  color: var(--muted);
+  font: 10px 'Montserrat', sans-serif;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.container {
+  width: min(1050px, 90%);
+  margin: 55px auto 90px;
+}
+
+.kicker {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Michroma', sans-serif;
+  font-size: clamp(25px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-family: 'Michroma', sans-serif;
+  font-size: 14px;
+  color: var(--gold-light);
+  margin: 0 0 22px;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 15px;
+}
+
+.info-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.info-value {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.booking-id { color: var(--gold-light); }
+
+.price-old {
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.price-new {
+  font-family: 'Michroma', sans-serif;
+  color: var(--gold-light);
+  font-size: clamp(25px, 4vw, 33px);
+  line-height: 1.6;
+}
+
+.price-note {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.price-total {
+  border-top: 1px solid var(--border);
+  margin-top: 22px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.price-total strong {
+  color: var(--gold-light);
+  font-size: 18px;
+}
+
+.bank-option {
+  display: block;
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.bank-option:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(200,169,107,.08);
+}
+
+.bank-option input {
+  accent-color: var(--gold);
+  margin-right: 9px;
+}
+
+.bank-name {
+  font-weight: 700;
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.bank-details {
+  padding: 12px 0 0 25px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.bank-number {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.copy-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--gold-light);
+  padding: 7px 11px;
+  font-size: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.field { margin-bottom: 19px; }
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="file"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #111;
+  color: var(--white);
+  padding: 14px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 13px;
+}
+
+input:focus { border-color: var(--gold); }
+
+input[type="file"] { cursor: pointer; }
+
+.upload-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #e4cb91, #b18b4c);
+  color: #17130b;
+  border: 0;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.status {
+  display: none;
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.status.error {
+  display: block;
+  color: var(--red);
+  background: rgba(237,133,133,.08);
+  border: 1px solid rgba(237,133,133,.25);
+}
+
+.status.success {
+  display: block;
+  color: var(--green);
+  background: rgba(101,201,149,.08);
+  border: 1px solid rgba(101,201,149,.25);
+}
+
+.status.info {
+  display: block;
+  color: var(--gold-light);
+  background: rgba(200,169,107,.08);
+  border: 1px solid var(--border);
+}
+
+.small-note {
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+#checkoutContent { display: none; }
+
+#loading {
+  text-align: center;
+  padding: 60px 10px;
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+@media(max-width: 760px) {
+  .container { margin-top: 35px; }
+  .layout { grid-template-columns: 1fr; }
+  .booking-grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 21px; }
+  .header { padding: 20px 5%; }
+}
+
+@media(max-width: 380px) {
+  .booking-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    INSPEKTUR PROPERTI
+    <span>INDEPENDENT PROPERTY INSPECTION</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="kicker">SECURE CHECKOUT</div>
+  <h1>Selesaikan Pembayaran Anda</h1>
+  <p class="subtitle">
+    Periksa informasi booking dan selesaikan pembayaran
+    untuk melanjutkan proses inspeksi properti Anda.
+  </p>
+
+  <div id="loading">Memuat informasi booking...</div>
+
+  <div id="checkoutContent">
+    <div id="pageStatus" class="status"></div>
+
+    <div class="layout">
+
+      <div>
+        <section class="card">
+          <h2 class="card-title">Informasi Booking</h2>
+          <div class="booking-grid">
+            <div>
+              <div class="info-label">ID Booking</div>
+              <div class="info-value booking-id" id="bookingIdText">-</div>
+            </div>
+            <div>
+              <div class="info-label">Nama Pelanggan</div>
+              <div class="info-value" id="customerName">-</div>
+            </div>
+            <div>
+              <div class="info-label">Lokasi Properti</div>
+              <div class="info-value" id="propertyLocation">-</div>
+            </div>
+            <div>
+              <div class="info-label">Jenis Layanan</div>
+              <div class="info-value" id="serviceName">-</div>
+            </div>
+            <div>
+              <div class="info-label">Tanggal Inspeksi</div>
+              <div class="info-value" id="inspectionDate">-</div>
+            </div>
+            <div>
+              <div class="info-label">Status Pembayaran</div>
+              <div class="info-value" id="paymentStatus">-</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Pilih Rekening Tujuan</h2>
+          <div id="bankOptions">Memuat rekening...</div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Upload Bukti Transfer</h2>
+
+          <form id="paymentForm">
+            <div class="field">
+              <label for="senderName">Nama Pengirim</label>
+              <input id="senderName" type="text"
+                placeholder="Nama pemilik rekening pengirim" required>
+            </div>
+
+            <div class="field">
+              <label for="paymentDate">Tanggal Transfer</label>
+              <input id="paymentDate" type="date" required>
+            </div>
+
+            <div class="field">
+              <label for="receipt">File Bukti Transfer</label>
+              <input id="receipt" type="file"
+                accept=".jpg,.jpeg,.png,.webp,.pdf" required>
+              <div class="upload-note">
+                Format JPG, PNG, WEBP, PDF. Maksimal 5 MB.
+              </div>
+            </div>
+
+            <button class="btn" id="submitBtn" type="submit">
+              KIRIM BUKTI PEMBAYARAN
+            </button>
+          </form>
+
+          <div class="small-note">
+            Pembayaran akan diperiksa oleh admin.
+            Status lunas hanya diberikan setelah transfer diverifikasi.
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card">
+          <h2 class="card-title">Ringkasan Pembayaran</h2>
+
+          <div class="price-old" id="normalPrice">Rp10.000.000</div>
+          <div class="price-new" id="promoPrice">Rp3.000.000</div>
+          <div class="price-note">Harga promo inspeksi properti</div>
+
+          <div class="price-total">
+            <span>Total Tagihan</span>
+            <strong id="totalPrice">Rp3.000.000</strong>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Informasi Penting</h2>
+          <p class="small-note">
+            1. Pastikan nominal transfer sesuai tagihan.<br><br>
+            2. Transfer hanya ke rekening resmi yang ditampilkan.<br><br>
+            3. Simpan bukti transfer asli.<br><br>
+            4. Booking akan dikonfirmasi setelah pembayaran diverifikasi.
+          </p>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  INSPEKTUR PROPERTI · BEFORE YOU ACCEPT, MAKE SURE IT'S PERFECT.
+</footer>
+
+<script>
+const API_URL =
+  "https://inspektur-properti-api.inspekturproperti.workers.dev/api/booking";
+
+const params = new URLSearchParams(window.location.search);
+const bookingId = params.get("bookingId");
+const whatsapp = params.get("whatsapp");
+
+let checkoutData = null;
+let selectedBank = null;
+
+function rupiah(value) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(Number(value || 0));
+}
+
+function showStatus(message, type) {
+  const el = document.getElementById("pageStatus");
+  el.className = "status " + type;
+  el.textContent = message;
+}
+
+async function apiRequest(action, data) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, data })
+  });
+
+  const result = await response.json();
+
+  if (!result.success) {
+    throw new Error(result.error || "Permintaan gagal.");
+  }
+
+  return result;
+}
+
+function displayBanks(banks) {
+  const container = document.getElementById("bankOptions");
+  container.innerHTML = "";
+
+  banks.forEach((bank, index) => {
+    const code = bank.bank.toUpperCase();
+    const configured = Boolean(bank.account && bank.holder);
+
+    const label = document.createElement("label");
+    label.className = "bank-option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "bank";
+    radio.value = code;
+    radio.disabled = !configured;
+
+    if (configured && !selectedBank) {
+      radio.checked = true;
+      selectedBank = code;
+    }
+
+    radio.addEventListener("change", () => {
+      selectedBank = code;
+    });
+
+    const name = document.createElement("span");
+    name.className = "bank-name";
+    name.textContent = bank.bank;
+
+    const details = document.createElement("div");
+    details.className = "bank-details";
+
+    const number = document.createElement("div");
+    number.className = "bank-number";
+    number.textContent = configured
+      ? bank.account
+      : "Rekening belum dikonfigurasi";
+
+    const holder = document.createElement("div");
+    holder.textContent = configured
+      ? "a.n. " + bank.holder
+      : "Hubungi admin untuk informasi rekening.";
+
+    details.append(number, holder);
+
+    if (configured) {
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "copy-btn";
+      copy.textContent = "SALIN NOMOR REKENING";
+
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(bank.account);
+          copy.textContent = "BERHASIL DISALIN";
+        } catch (e) {
+          showStatus("Gagal menyalin rekening.", "error");
+        }
+      });
+
+      details.appendChild(copy);
+    }
+
+    label.append(radio, name, details);
+    container.appendChild(label);
+  });
+}
+
+async function loadCheckout() {
+  if (!bookingId || !whatsapp) {
+    throw new Error(
+      "ID Booking atau nomor WhatsApp tidak ditemukan. Silakan kembali ke halaman booking."
+    );
+  }
+
+  const result = await apiRequest("getBooking", {
+    bookingId,
+    whatsapp
+  });
+
+  checkoutData = result;
+
+  const b = result.booking;
+
+  document.getElementById("bookingIdText").textContent = b.bookingId;
+  document.getElementById("customerName").textContent = b.nama;
+  document.getElementById("propertyLocation").textContent = b.lokasi;
+  document.getElementById("serviceName").textContent = b.layanan;
+
+  const date = b.tanggalInspeksi
+    ? new Date(b.tanggalInspeksi)
+    : null;
+
+  document.getElementById("inspectionDate").textContent =
+    date && !isNaN(date.getTime())
+      ? date.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "Asia/Jakarta"
+        })
+      : "-";
+
+  document.getElementById("paymentStatus").textContent =
+    b.statusPembayaran || "Menunggu Pembayaran";
+
+  document.getElementById("normalPrice").textContent =
+    rupiah(result.harga.normal);
+
+  document.getElementById("promoPrice").textContent =
+    rupiah(result.harga.promo);
+
+  document.getElementById("totalPrice").textContent =
+    rupiah(result.harga.total);
+
+  displayBanks(result.banks || []);
+
+  if (b.statusPembayaran === "Lunas") {
+    showStatus("Pembayaran booking ini sudah lunas.", "success");
+    document.getElementById("paymentForm").style.display = "none";
+  } else if (b.statusPembayaran === "Menunggu Verifikasi") {
+    showStatus(
+      "Bukti pembayaran Anda sedang menunggu verifikasi admin.",
+      "info"
+    );
+  }
+
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("checkoutContent").style.display = "block";
+}
+
+document.getElementById("paymentDate").value =
+  new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Jakarta"
+  });
+
+document.getElementById("paymentForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("submitBtn");
+    const fileInput = document.getElementById("receipt");
+    const file = fileInput.files[0];
+
+    if (!selectedBank) {
+      showStatus("Pilih rekening tujuan transfer yang tersedia.", "error");
+      return;
+    }
+
+    if (!file) {
+      showStatus("Silakan pilih bukti transfer.", "error");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      showStatus("Ukuran file maksimal 5 MB.", "error");
+      return;
+    }
+
+    const allowed = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "application/pdf"
+    ];
+
+    if (!allowed.includes(file.type)) {
+      showStatus("Format file tidak didukung.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "MENGIRIM BUKTI...";
+
+    try {
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(
+          new Error("Gagal membaca file.")
+        );
+        reader.readAsDataURL(file);
+      });
+
+      const result = await apiRequest("submitPaymentProof", {
+        bookingId,
+        whatsapp,
+        bank: selectedBank,
+        tanggalBayar: document.getElementById("paymentDate").value,
+        namaPengirim: document.getElementById("senderName").value,
+        jumlahTransfer: checkoutData.harga.total,
+        base64,
+        mimeType: file.type,
+        fileName: file.name
+      });
+
+      showStatus(
+        "Bukti transfer berhasil diterima. Pembayaran Anda menunggu verifikasi admin.",
+        "success"
+      );
+
+      document.getElementById("paymentForm").style.display = "none";
+
+      if (result.whatsappUrl) {
+        const wa = document.createElement("a");
+        wa.href = result.whatsappUrl;
+        wa.target = "_blank";
+        wa.rel = "noopener noreferrer";
+        wa.className = "btn";
+        wa.style.marginTop = "18px";
+        wa.textContent = "KIRIM KONFIRMASI KE WHATSAPP";
+        document.querySelector(".card:last-child").appendChild(wa);
+      }
+
+    } catch (error) {
+      showStatus(error.message, "error");
+      button.disabled = false;
+      button.textContent = "KIRIM BUKTI PEMBAYARAN";
+    }
+  }
+);
+
+loadCheckout().catch(error => {
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("checkoutContent").style.display = "block";
+  showStatus(error.message, "error");
+});
+</script>
+
+</body>
+</html>
