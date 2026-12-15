@@ -22,19 +22,15 @@
       ".ip-photo-inset b": "Independent Property Check",
       ".ip-photo-inset span": "INSPECT · DOCUMENT · REVIEW",
       ".ip-visual-caption": "PROPERTY CONDITION / FIELD INSPECTION",
-
       ".ip-proofbar p:nth-child(1)": "<b>Independent</b><small>Focused on the property owner's interests</small>",
       ".ip-proofbar p:nth-child(2)": "<b>Structured</b><small>Inspection based on an agreed scope</small>",
       ".ip-proofbar p:nth-child(3)": "<b>Documented</b><small>Findings organized for follow-up</small>",
-
       ".ip-intro-grid h2": "Don't just look at the finish. <em>Understand the condition.</em>",
       ".ip-intro-grid div p:nth-child(1)": "Paint, tiles, and visible finishes are not the only measures of building quality. Some areas deserve closer attention—from visible building elements and installations to leaks and workmanship details.",
       ".ip-intro-grid div p:nth-child(2)": "Inspektur Properti provides an independent point of view so you can better understand a property's condition before making a decision.",
       ".ip-intro-grid .ip-text-link": "Discover our approach <span>→</span>",
-
       ".ip-section-heading h2": "Important areas to <em>inspect.</em>",
       ".ip-section-heading > p": "The inspection scope is tailored to the property type and the inspection package agreed before the visit.",
-
       ".ip-scope-card:nth-child(1) h3": "Structure & Construction",
       ".ip-scope-card:nth-child(1) p": "Visible cracks, accessible building elements, floor levelness, walls, columns, and beams.",
       ".ip-scope-card:nth-child(2) h3": "Roof & Leaks",
@@ -52,7 +48,6 @@
       ".ip-scope-card:nth-child(8) h3": "Property Documents",
       ".ip-scope-card:nth-child(8) p": "Review of basic documents supplied by the owner, subject to the agreed service scope.",
       ".ip-disclaimer": "Note: A visual inspection and limited testing do not replace a structural audit, laboratory testing, or a comprehensive legal review unless expressly included in the proposal.",
-
       ".ip-feature h2": "Make better-informed <em>property decisions.</em>",
       ".ip-feature-point:nth-of-type(1) h3": "An independent perspective",
       ".ip-feature-point:nth-of-type(1) p": "The inspection is intended to help you understand the property's condition, not to represent the seller's interests.",
@@ -61,7 +56,6 @@
       ".ip-feature-point:nth-of-type(3) h3": "A basis for next steps",
       ".ip-feature-point:nth-of-type(3) p": "The findings can help you discuss repairs or determine what to do next.",
       ".ip-feature .ip-text-link": "See the inspection process <span>→</span>",
-
       ".ip-report-copy h2": "Every finding should be <em>documented.</em>",
       ".ip-report-copy > p": "An inspection report helps you review the property's condition after the visit. Depending on the selected package, documentation may include photos, finding locations, condition descriptions, and suggested follow-up actions.",
       ".ip-report-copy .ip-btn": "Ask about a sample report <span>↗</span>",
@@ -70,7 +64,6 @@
       ".ip-report-findings > span": "INSPECTION FINDINGS",
       ".ip-report-findings > b": "Area / Condition / Notes",
       ".ip-report-footer": "INSPEKTUR PROPERTI · SAMPLE LAYOUT",
-
       ".ip-process-heading h2": "A clear process, from start <em>to finish.</em>",
       ".ip-process-heading .ip-link": "View the full process →",
       ".ip-process-grid article:nth-child(1) h3": "Consultation",
@@ -81,7 +74,6 @@
       ".ip-process-grid article:nth-child(3) p": "An inspector visits the property and carries out the agreed inspection.",
       ".ip-process-grid article:nth-child(4) h3": "Report",
       ".ip-process-grid article:nth-child(4) p": "You receive the inspection findings for review and follow-up.",
-
       ".ip-services .ip-section-heading h2": "Inspections for different <em>property needs.</em>",
       ".ip-services .ip-section-heading .ip-text-link": "All services <span>→</span>",
       ".ip-service-list a:nth-child(1) b": "Pre-Handover Inspection",
@@ -90,7 +82,6 @@
       ".ip-service-list a:nth-child(2) small": "Building condition assessment",
       ".ip-service-list a:nth-child(3) b": "Re-Inspection",
       ".ip-service-list a:nth-child(3) small": "Follow-up inspection after repairs",
-
       ".ip-faq-intro h2": "Frequently asked <em>questions.</em>",
       ".ip-faq-intro > p": "Not sure which service is right for you? Contact our team to discuss your property inspection needs.",
       ".ip-faq-intro .ip-text-link": "Contact us <span>→</span>",
@@ -102,26 +93,21 @@
       ".ip-faq-list details:nth-child(3) p": "The inspection deliverable is prepared according to the agreed scope and package. The format, contents, and delivery timeline will be explained in the proposal.",
       ".ip-faq-list details:nth-child(4) summary": "Does Inspektur Properti represent a developer or contractor?<span>+</span>",
       ".ip-faq-list details:nth-child(4) p": "Our role is that of an independent inspector, helping owners or prospective buyers understand the property's condition.",
-
       ".ip-final-cta h2": "Don't guess your property's condition.",
       ".ip-final-cta > p:not(.ip-kicker)": "Start with a consultation. Tell our team about your property and inspection needs.",
       ".ip-final-cta .ip-btn": "Schedule an Inspection <span>↗</span>",
-
       ".home-footer > p": "Independent inspections for more confident property decisions.",
       ".home-footer .footer-links": ["About", "Services", "Articles", "Contact"],
-
       /* Booking form translations */
       ".ip-booking-eyebrow": "INDEPENDENT PROPERTY INSPECTION",
       ".ip-booking-info > h2": "PROFESSIONAL PROPERTY INSPECTION",
       ".ip-booking-description": "Structural, architectural, electrical, and plumbing inspections to help identify potential issues before handover or purchase.",
-
       ".ip-booking-benefit:nth-of-type(1) h3": "Check Property Condition",
       ".ip-booking-benefit:nth-of-type(1) p": "Inspection of property areas and components according to the agreed service scope.",
       ".ip-booking-benefit:nth-of-type(2) h3": "Document the Findings",
       ".ip-booking-benefit:nth-of-type(2) p": "Use the inspection report as a reference when discussing repairs with the developer.",
       ".ip-booking-benefit:nth-of-type(3) h3": "Plan Your Inspection",
       ".ip-booking-benefit:nth-of-type(3) p": "Complete the form to ask about scheduling and fees based on your property needs.",
-
       ".ip-booking-panel-heading h2": "Schedule Your Property Inspection",
       ".ip-booking-panel-heading p": "Tell us about your property. We will help you with the next steps.",
       "label[for='ip-fullname']": "Full Name <span>*</span>",
