@@ -14,6 +14,52 @@
   <script defer src="assets/js/main.js"></script>
   <script defer src="assets/js/home-language.js"></script>
   <script defer src="assets/js/home-slider.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    .ip-inspection-booking, .ip-inspection-booking * { box-sizing: border-box; }
+    .ip-inspection-booking {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
+      background: #1d1d1d; color: #fff; align-items: stretch; gap: clamp(36px, 6vw, 90px);
+      padding: clamp(48px, 7vw, 100px) clamp(24px, 4.8vw, 76px);
+      scroll-margin-top: 88px;
+    }
+    .ip-booking-info { max-width: 650px; align-self: center; }
+    .ip-booking-eyebrow { color: #c7a75d; font-size: 11px; letter-spacing: .16em; margin: 0 0 24px; }
+    .ip-booking-info > h2 { color: #fff; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.12; letter-spacing: -.045em; margin: 0 0 26px; }
+    .ip-booking-description { color: #d0d0d0; font-size: 16px; line-height: 1.85; margin: 0 0 34px; max-width: 590px; }
+    .ip-booking-benefit { display: grid; grid-template-columns: 32px 1fr; gap: 16px; margin: 0 0 26px; align-items: start; }
+    .ip-booking-icon { color: #e16c55; font-size: 26px; line-height: 1.2; }
+    .ip-booking-benefit h3 { color: #fff; font-size: 17px; margin: 0 0 8px; }
+    .ip-booking-benefit p { color: #c7c7c7; font-size: 14px; line-height: 1.7; margin: 0; }
+    .ip-booking-panel { background: #fff; color: #26364e; border-radius: 17px; border-top: 5px solid #bd7566; padding: clamp(25px, 3vw, 40px); box-shadow: 0 18px 55px rgba(0,0,0,.2); width: 100%; }
+    .ip-booking-panel-heading { padding-bottom: 24px; margin-bottom: 25px; border-bottom: 1px solid #e8ebef; }
+    .ip-booking-panel-heading h2 { color: #344e7d; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; margin: 0 0 8px; letter-spacing: -.03em; }
+    .ip-booking-panel-heading p { color: #738092; font-size: 13px; line-height: 1.6; margin: 0; }
+    .ip-booking-form { display: grid; gap: 20px; }
+    .ip-form-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .ip-form-field > label, .ip-form-field legend { display: block; color: #344256; font-size: 13px; font-weight: 600; margin: 0 0 10px; }
+    .ip-form-field label span, .ip-form-field legend span { color: #c65e52; }
+    .ip-form-field input:not([type=radio]), .ip-form-field select, .ip-form-field textarea {
+      display: block; width: 100%; min-height: 49px; border: 1px solid #dce1e7; border-radius: 14px;
+      background: #fff; color: #28364a; padding: 12px 15px; font: inherit; font-size: 14px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .ip-form-field textarea { min-height: 94px; resize: vertical; }
+    .ip-form-field input:focus, .ip-form-field select:focus, .ip-form-field textarea:focus { border-color: #526da4; box-shadow: 0 0 0 3px rgba(82,109,164,.12); }
+    .ip-property-type { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+    .ip-property-type legend { flex-basis: 100%; }
+    .ip-property-type label { display: inline-flex; align-items: center; gap: 8px; color: #4a5668; font-size: 13px; margin: 0; font-weight: 400; }
+    .ip-property-type input { accent-color: #425e9d; width: 16px; height: 16px; margin: 0; }
+    .ip-form-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ip-form-field label small { color: #8a94a2; font-size: 12px; font-weight: 400; margin-left: 4px; }
+    .ip-booking-submit { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; min-height: 48px; border: 0; border-radius: 28px; background: #455f9b; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 13px 18px; transition: background .2s, transform .2s; }
+    .ip-booking-submit:hover { background: #354f89; transform: translateY(-1px); }
+    .ip-booking-note { color: #7d8794; font-size: 11px; line-height: 1.6; text-align: center; margin: -7px 0 0; }
+    @media (max-width: 900px) { .ip-inspection-booking { grid-template-columns: 1fr; gap: 34px; } .ip-booking-info { max-width: 720px; } }
+    @media (max-width: 560px) { .ip-inspection-booking { padding: 48px 18px; gap: 28px; } .ip-booking-panel { padding: 24px 18px; border-radius: 14px; } .ip-form-two-columns { grid-template-columns: 1fr; gap: 20px; } .ip-property-type { gap: 12px 16px; } .ip-booking-info > h2 { font-size: 34px; } }
+  </style>
+
 </head>
 <body class="home-page">
 <header class="site-header home-header">
@@ -58,7 +104,7 @@
       <h1>Kenali kondisi properti <em>sebelum Anda menerima.</em></h1>
       <p class="ip-hero-lead">Keputusan properti bernilai besar. Dapatkan pemeriksaan independen untuk membantu Anda memahami kondisi bangunan sebelum serah terima, pembelian, atau renovasi.</p>
       <div class="ip-hero-actions">
-        <a class="ip-btn ip-btn-gold" href="contact.html">Jadwalkan Inspeksi <span>↗</span></a>
+        <a class="ip-btn ip-btn-gold" href="#contact">Jadwalkan Inspeksi <span>↗</span></a>
         <a class="ip-link" href="services.html">Pelajari layanan <span>→</span></a>
       </div>
       <div class="ip-hero-assurance"><span class="ip-check">✓</span> Pemeriksaan objektif <i></i><span class="ip-check">✓</span> Temuan terdokumentasi</div>
@@ -148,7 +194,87 @@
     </div>
   </section>
 
-  <section class="ip-final-cta"><p class="ip-kicker">BEFORE YOU ACCEPT, MAKE SURE IT’S PERFECT.</p><h2>Jangan menebak kondisi properti Anda.</h2><p>Mulai dengan konsultasi. Ceritakan properti dan kebutuhan inspeksi Anda kepada tim kami.</p><a class="ip-btn ip-btn-gold" href="contact.html">Jadwalkan Inspeksi <span>↗</span></a></section>
+  <section class="ip-inspection-booking" id="contact" aria-labelledby="ip-booking-title">
+    <div class="ip-booking-info">
+      <p class="ip-booking-eyebrow">INDEPENDENT PROPERTY INSPECTION</p>
+      <h2>INSPEKSI RUMAH<br>PROFESIONAL</h2>
+      <p class="ip-booking-description">Pemeriksaan struktur, arsitektur, listrik, dan plumbing untuk membantu Anda mengetahui potensi masalah sebelum serah terima atau membeli rumah.</p>
+
+      <div class="ip-booking-benefit">
+        <span class="ip-booking-icon" aria-hidden="true">☑</span>
+        <div><h3>Cek Kondisi Rumah</h3><p>Pemeriksaan area dan komponen rumah sesuai cakupan layanan.</p></div>
+      </div>
+      <div class="ip-booking-benefit">
+        <span class="ip-booking-icon" aria-hidden="true">♢</span>
+        <div><h3>Dokumentasikan Temuan</h3><p>Gunakan laporan inspeksi sebagai referensi saat mendiskusikan perbaikan dengan developer.</p></div>
+      </div>
+      <div class="ip-booking-benefit">
+        <span class="ip-booking-icon" aria-hidden="true">▦</span>
+        <div><h3>Rencanakan Inspeksi Anda</h3><p>Isi form untuk menanyakan jadwal dan biaya berdasarkan kebutuhan rumah Anda.</p></div>
+      </div>
+    </div>
+
+    <div class="ip-booking-panel">
+      <div class="ip-booking-panel-heading">
+        <h2 id="ip-booking-title">Jadwalkan Inspeksi Rumah Anda</h2>
+        <p>Ceritakan kebutuhan propertimu. Kami bantu langkah selanjutnya.</p>
+      </div>
+
+      <form id="ipInspectionForm" class="ip-booking-form">
+        <div class="ip-form-field">
+          <label for="ip-fullname">Nama Lengkap <span>*</span></label>
+          <input id="ip-fullname" name="fullname" type="text" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+        </div>
+
+        <div class="ip-form-field">
+          <label for="ip-location">Lokasi Properti <span>*</span></label>
+          <input id="ip-location" name="location" type="text" placeholder="Contoh: Bogor, Jawa Barat" required>
+        </div>
+
+        <fieldset class="ip-form-field ip-property-type">
+          <legend>Jenis Properti <span>*</span></legend>
+          <label><input type="radio" name="propertyType" value="Rumah" required checked> Rumah</label>
+          <label><input type="radio" name="propertyType" value="Apartemen"> Apartemen</label>
+          <label><input type="radio" name="propertyType" value="Lainnya"> Lainnya</label>
+        </fieldset>
+
+        <div class="ip-form-two-columns">
+          <div class="ip-form-field">
+            <label for="ip-area">Luas Bangunan (m²) <span>*</span></label>
+            <input id="ip-area" name="area" type="number" min="1" step="any" placeholder="Contoh: 130" required>
+          </div>
+          <div class="ip-form-field">
+            <label for="ip-floors">Jumlah Lantai <span>*</span></label>
+            <select id="ip-floors" name="floors" required>
+              <option value="" disabled selected>Pilih jumlah lantai</option>
+              <option value="1 lantai">1 lantai</option>
+              <option value="2 lantai">2 lantai</option>
+              <option value="3 lantai">3 lantai</option>
+              <option value="4 lantai">4 lantai</option>
+              <option value="5 lantai atau lebih">5 lantai atau lebih</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ip-form-field">
+          <label for="ip-inspection-date">Rencana Tanggal Inspeksi <span>*</span></label>
+          <input id="ip-inspection-date" name="inspectionDate" type="date" required>
+        </div>
+
+        <div class="ip-form-field">
+          <label for="ip-question">Pertanyaan <small>(opsional)</small></label>
+          <textarea id="ip-question" name="question" rows="3" placeholder="Ceritakan kondisi atau hal yang ingin ditanyakan..."></textarea>
+        </div>
+
+        <button class="ip-booking-submit" type="submit">
+          <span aria-hidden="true">◷</span> Konsultasi &amp; Amankan Jadwal <span aria-hidden="true">↗</span>
+        </button>
+        <p class="ip-booking-note">Detail form akan dibuka di WhatsApp untuk Anda kirim. Jadwal dikonfirmasi oleh tim kami.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="ip-final-cta"><p class="ip-kicker">BEFORE YOU ACCEPT, MAKE SURE IT’S PERFECT.</p><h2>Jangan menebak kondisi properti Anda.</h2><p>Mulai dengan konsultasi. Ceritakan properti dan kebutuhan inspeksi Anda kepada tim kami.</p><a class="ip-btn ip-btn-gold" href="#contact">Jadwalkan Inspeksi <span>↗</span></a></section>
 </main>
 
 <footer class="site-footer home-footer">
@@ -159,6 +285,47 @@
   <div class="footer-links"><a href="about.html">Tentang</a><a href="services.html">Layanan</a><a href="articles.html">Artikel</a><a href="contact.html">Kontak</a></div>
   <small>© <span data-year></span> Inspektur Properti. All rights reserved.</small>
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("ipInspectionForm");
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const dateValue = data.get("inspectionDate");
+    const formattedDate = dateValue
+      ? new Date(dateValue + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+      : "-";
+    const question = (data.get("question") || "").trim();
+
+    const message = [
+      "Halo Inspectur Properti, saya ingin konsultasi dan mengajukan jadwal inspeksi.",
+      "",
+      "*Data Pemohon*",
+      "Nama: " + data.get("fullname"),
+      "",
+      "*Detail Properti*",
+      "Lokasi: " + data.get("location"),
+      "Jenis Properti: " + data.get("propertyType"),
+      "Luas Bangunan: " + data.get("area") + " m²",
+      "Jumlah Lantai: " + data.get("floors"),
+      "Rencana Tanggal Inspeksi: " + formattedDate,
+      "",
+      "*Pertanyaan Tambahan*",
+      question || "Tidak ada",
+      "",
+      "Mohon informasi lebih lanjut mengenai jadwal dan biaya inspeksi. Terima kasih."
+    ].join("\n");
+
+    const whatsappUrl = "https://wa.me/6281315953328?text=" + encodeURIComponent(message);
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  });
+});
+</script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
