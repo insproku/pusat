@@ -901,3 +901,16 @@ body.home-page h6 { line-height: 1.5; }
 .ip-btn span {
   color: #171817 !important;
 }
+.ip-wa-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  color: #25D366;
+}
+
+.ip-wa-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
