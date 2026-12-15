@@ -828,6 +828,7 @@ body.home-page h6 { line-height: 1.5; }
     display: none !important;
   }
 }
+
 /* GOLD ACCENT — BOOKING FORM */
 
 /* Warna icon checklist */
@@ -838,4 +839,65 @@ body.home-page h6 { line-height: 1.5; }
 /* Garis bagian atas kotak form */
 .ip-booking-card {
   border-top: 6px solid #C5A15A !important;
+}
+
+
+/* =========================================
+   INSPEKTUR PROPERTI — GOLD SHINY BUTTON
+========================================= */
+
+:root {
+  --ip-gold-light: #f5dfa0;
+  --ip-gold: #d6b45f;
+  --ip-gold-dark: #a98235;
+}
+
+/* Semua tombol aksi utama */
+.nav-cta,
+.ip-btn,
+.ip-booking-submit {
+  background: linear-gradient(
+    135deg,
+    #f8e7b2 0%,
+    #d9b765 28%,
+    #bd9748 55%,
+    #f0d58c 78%,
+    #c29b4e 100%
+  ) !important;
+
+  color: #171817 !important;
+  border: 1px solid #e5ca85 !important;
+  font-weight: 700 !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.65),
+    0 4px 14px rgba(197,161,90,.22) !important;
+
+  transition: all .3s ease !important;
+}
+
+/* Efek hover */
+.nav-cta:hover,
+.ip-btn:hover,
+.ip-booking-submit:hover {
+  background: linear-gradient(
+    135deg,
+    #fff0bd 0%,
+    #e8c978 35%,
+    #c49d4c 65%,
+    #f8e3a5 100%
+  ) !important;
+
+  color: #111 !important;
+  transform: translateY(-2px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.8),
+    0 7px 22px rgba(214,180,95,.4) !important;
+}
+
+/* Ikon panah pada tombol */
+.nav-cta span,
+.ip-btn span {
+  color: #171817 !important;
 }
