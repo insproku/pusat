@@ -930,3 +930,72 @@ body.home-page h6 { line-height: 1.5; }
   align-self: flex-start;
   margin-left: 0 !important;
 }
+
+/* =====================================
+   FINAL CTA - MANUAL FONT & ALIGNMENT
+===================================== */
+  /* PENGATURAN UKURAN FONT */
+.ip-final-cta {
+  --cta-kicker-size: 13px;
+  --cta-title-size: clamp(38px, 4.5vw, 64px);
+  --cta-description-size: 16px;
+  --cta-button-size: 14px;
+
+  /* POSISI KONTEN */
+  text-align: left !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+
+  padding: 85px 8.5vw !important;
+}
+
+/* Judul kecil di atas */
+.ip-final-cta .ip-kicker {
+  font-size: var(--cta-kicker-size) !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  margin: 0 0 20px !important;
+}
+
+/* Judul utama */
+.ip-final-cta h2 {
+  font-size: var(--cta-title-size) !important;
+  line-height: 1.2 !important;
+  max-width: 850px !important;
+  text-align: left !important;
+  margin: 0 0 24px !important;
+}
+
+/* Deskripsi */
+.ip-final-cta > p:not(.ip-kicker) {
+  font-size: var(--cta-description-size) !important;
+  line-height: 1.8 !important;
+  max-width: 650px !important;
+  text-align: left !important;
+  margin: 0 0 28px !important;
+}
+
+/* Tombol Booking Sekarang */
+.ip-final-cta .ip-btn {
+  display: inline-flex !important;
+  position: static !important;
+  align-self: flex-start !important;
+  margin: 0 !important;
+  font-size: var(--cta-button-size) !important;
+}
+
+/* Tampilan HP */
+@media (max-width: 700px) {
+  .ip-final-cta {
+    padding: 55px 7vw !important;
+  }
+
+  .ip-final-cta h2 {
+    font-size: clamp(32px, 8vw, 42px) !important;
+  }
+
+  .ip-final-cta > p:not(.ip-kicker) {
+    font-size: 14px !important;
+  }
+}
