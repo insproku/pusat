@@ -828,3 +828,14 @@ body.home-page h6 { line-height: 1.5; }
     display: none !important;
   }
 }
+/* GOLD ACCENT — BOOKING FORM */
+
+/* Warna icon checklist */
+.ip-booking-icon {
+  color: #C5A15A !important;
+}
+
+/* Garis bagian atas kotak form */
+.ip-booking-card {
+  border-top: 6px solid #C5A15A !important;
+}
