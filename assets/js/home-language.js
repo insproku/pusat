@@ -161,24 +161,24 @@
         : "Konsultasi Gratis<span></span>";
     }
 
-    // Translate page content
-    selectors.forEach(selector => {
-      const nodes = document.querySelectorAll(selector);
-      const value = isEnglish ? translations.en[selector] : null;
+   // Translate page content
+selectors.filter(selector => selector !== "nav").forEach(selector => {
+  const nodes = document.querySelectorAll(selector);
+  const value = isEnglish ? translations.en[selector] : null;
 
-      nodes.forEach((el, i) => {
-        if (isEnglish) {
-          if (Array.isArray(value)) {
-            el.innerHTML = value[i] ?? value[value.length - 1];
-          } else if (typeof value === "string") {
-            el.innerHTML = value;
-          }
-        } else {
-          const saved = original.get(selector)?.[i];
-          if (saved !== undefined) el.innerHTML = saved;
-        }
-      });
-    });
+  nodes.forEach((el, i) => {
+    if (isEnglish) {
+      if (Array.isArray(value)) {
+        el.innerHTML = value[i] ?? value[value.length - 1];
+      } else if (typeof value === "string") {
+        el.innerHTML = value;
+      }
+    } else {
+      const saved = original.get(selector)?.[i];
+      if (saved !== undefined) el.innerHTML = saved;
+    }
+  });
+});
 
     // Booking form placeholders
     const fullname = document.querySelector("#ip-fullname");
