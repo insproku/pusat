@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -176,12 +175,19 @@ footer{text-align:center;color:#92958e;font-size:10px;padding:0 20px 30px}
    return;
   }
   $("paymentList").innerHTML=payments.map(p=>{
-   const status=safe(p.statusPembayaran||p.status_pembayaran,"Dalam proses");
-   const date=dateText(p.tanggalBayar||p.tanggal_bayar);
+   // Mendukung nama properti backend versi lama maupun baru.
+   const status=safe(
+    p.statusPembayaran||p.status_pembayaran||p.status,
+    "Dalam proses"
+   );
+   const date=dateText(
+    p.tanggalBayar||p.tanggal_bayar||p.tanggal||p.date
+   );
    return '<div class="payment-item"><strong>'+status+
     '</strong><br><span>'+date+'</span></div>';
   }).join("");
  }
+
  async function load(){
   if(!token){
    showMessage("Tautan tracking tidak lengkap. Silakan buka tautan pribadi yang diberikan setelah booking dibuat.","error");
