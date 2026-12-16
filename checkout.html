@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -391,7 +390,7 @@ input[type="file"] { cursor: pointer; }
           </div>
         </section>
 
-        <section class="card">
+        <section class="card" id="bankSelectionCard">
           <h2 class="card-title">Pilih Rekening Tujuan</h2>
           <div id="bankOptions">Memuat rekening...</div>
         </section>
@@ -449,7 +448,7 @@ input[type="file"] { cursor: pointer; }
       </div>
 
       <aside>
-        <section class="card">
+        <section class="card" id="paymentSummaryCard">
           <h2 class="card-title">Ringkasan Pembayaran</h2>
 
           <div class="price-old" id="normalPrice">Rp10.000.000</div>
@@ -791,6 +790,10 @@ document.getElementById("paymentForm").addEventListener(
       );
 
       document.getElementById("paymentForm").style.display = "none";
+
+      // Setelah bukti diterima, sembunyikan pilihan rekening dan ringkasan tagihan.
+      document.getElementById("bankSelectionCard").style.display = "none";
+      document.getElementById("paymentSummaryCard").style.display = "none";
 
       // Tampilkan link tracking hanya setelah API berhasil menerima bukti pembayaran.
       setupTrackingWhatsApp();
