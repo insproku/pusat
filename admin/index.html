@@ -583,7 +583,20 @@ function renderPaymentTable(containerId, rows, compact=false) {
     const bookingId = pick(row,["booking_id","ID Booking"]);
     const status = pick(row,["status_pembayaran","Status Pembayaran"]);
     const amount = pick(row,["jumlah_transfer","nominal","Jumlah Transfer"],"0");
-    const proof = pick(row,["link_bukti_transfer","url_bukti_transfer","bukti_transfer","file_url"],"");
+    const proofId = pick(row, [
+  "file_bukti",
+  "link_bukti_transfer",
+  "url_bukti_transfer",
+  "bukti_transfer",
+  "file_url"
+], "");
+
+const proof = proofId && proofId !== "-"
+  ? (String(proofId).startsWith("http")
+      ? proofId
+      : "https://drive.google.com/file/d/" +
+        encodeURIComponent(proofId) + "/view")
+  : "";
 
     html += `<tr>
       <td>${escapeHTML(id)}</td>
