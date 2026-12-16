@@ -319,8 +319,13 @@ td{color:#344255}
           </div>
           <button class="btn btn-primary" onclick="loadInspections()">↻ Perbarui</button>
         </div>
-        <div class="panel">
-          <div class="panel-head"><h3>Daftar Inspeksi</h3></div>
+        <div class="panel">        
+<div class="panel-head">
+  <h3>Daftar Inspeksi</h3>
+  <button class="btn btn-gold" onclick="openInspectionForm()">
+    + Tambah Jadwal Inspeksi
+  </button>
+</div>
           <div id="inspectionTable" class="table-wrap"><div class="loading">Memuat inspeksi...</div></div>
         </div>
       </section>
@@ -356,6 +361,68 @@ td{color:#344255}
       <button class="btn btn-danger" id="rejectBtn" onclick="submitVerification(false)">Tolak</button>
       <button class="btn btn-success" id="approveBtn" onclick="submitVerification(true)">Setujui Pembayaran</button>
     </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH JADWAL INSPEKSI -->
+<div id="inspectionModal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Tambah Jadwal Inspeksi</h3>
+      <button class="close" onclick="closeInspectionForm()">×</button>
+    </div>
+
+    <div id="inspectionFormMessage" class="message"></div>
+
+    <form id="inspectionScheduleForm">
+      <div class="form-field">
+        <label>Booking Konsumen *</label>
+        <select id="inspectionBooking" required
+          style="width:100%;padding:11px;border:1px solid var(--border);border-radius:7px">
+          <option value="">Memuat booking...</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Lokasi Properti *</label>
+        <input id="inspectionLocation" required
+          placeholder="Lokasi properti"
+          style="width:100%;padding:11px;border:1px solid var(--border);border-radius:7px">
+      </div>
+
+      <div class="form-field">
+        <label>Jenis Inspeksi *</label>
+        <input id="inspectionType" required
+          placeholder="Contoh: Inspeksi Rumah / Apartemen"
+          style="width:100%;padding:11px;border:1px solid var(--border);border-radius:7px">
+      </div>
+
+      <div class="form-field">
+        <label>Tanggal Inspeksi *</label>
+        <input id="inspectionDateInput" type="date" required
+          style="width:100%;padding:11px;border:1px solid var(--border);border-radius:7px">
+      </div>
+
+      <div class="form-field">
+        <label>Nama Inspector *</label>
+        <input id="inspectionInspector" required maxlength="120"
+          placeholder="Nama petugas inspector"
+          style="width:100%;padding:11px;border:1px solid var(--border);border-radius:7px">
+      </div>
+
+      <div class="form-field">
+        <label>Catatan Admin</label>
+        <textarea id="inspectionNote"
+          placeholder="Catatan tambahan untuk petugas..."></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" class="btn btn-light"
+          onclick="closeInspectionForm()">Batal</button>
+        <button type="submit" class="btn btn-primary"
+          id="saveInspectionBtn">Simpan Jadwal</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -685,6 +752,127 @@ async function loadInspections() {
     $("inspectionTable").innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`;
   }
 }
+
+/* =====================================================
+   MODUL TAMBAH JADWAL INSPEKSI
+===================================================== */
+
+let eligibleInspectionBookings = [];
+
+async function openInspectionForm() {
+  const modal = $("inspectionModal");
+  const select = $("inspectionBooking");
+
+  modal.classList.add("show");
+  select.innerHTML = '<option value="">Memuat booking...</option>';
+
+  $("inspectionFormMessage").className = "message";
+  $("inspectionScheduleForm").reset();
+
+  try {
+    const result = await api("getInspectionEligibleBookings", {});
+    eligibleInspectionBookings = result.data || [];
+
+    if (!eligibleInspectionBookings.length) {
+      select.innerHTML =
+        '<option value="">Belum ada booking lunas yang siap dijadwalkan</option>';
+
+      $("inspectionFormMessage").textContent =
+        "Belum ada booking dengan status Terkonfirmasi dan pembayaran Lunas.";
+      $("inspectionFormMessage").className = "message info";
+      return;
+    }
+
+    select.innerHTML =
+      '<option value="">Pilih booking konsumen</option>';
+
+    eligibleInspectionBookings.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.booking_id;
+      option.textContent =
+        item.booking_id + " — " + item.nama;
+
+      select.appendChild(option);
+    });
+
+  } catch(error) {
+    select.innerHTML =
+      '<option value="">Gagal memuat booking</option>';
+
+    $("inspectionFormMessage").textContent = error.message;
+    $("inspectionFormMessage").className = "message error";
+  }
+}
+
+function closeInspectionForm() {
+  $("inspectionModal").classList.remove("show");
+}
+
+$("inspectionBooking").addEventListener("change", function() {
+  const selected = eligibleInspectionBookings.find(
+    item => item.booking_id === this.value
+  );
+
+  if (!selected) return;
+
+  $("inspectionLocation").value = selected.lokasi || "";
+  $("inspectionType").value = selected.jenis_layanan || "";
+});
+
+$("inspectionScheduleForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const bookingId = $("inspectionBooking").value;
+  const button = $("saveInspectionBtn");
+
+  if (!bookingId) {
+    alert("Silakan pilih booking konsumen.");
+    return;
+  }
+
+  const payload = {
+    booking_id: bookingId,
+    tanggal_inspeksi: $("inspectionDateInput").value,
+    nama_inspector: $("inspectionInspector").value.trim(),
+    lokasi: $("inspectionLocation").value.trim(),
+    jenis_inspeksi: $("inspectionType").value.trim(),
+    catatan: $("inspectionNote").value.trim()
+  };
+
+  if (
+    !payload.tanggal_inspeksi ||
+    !payload.nama_inspector ||
+    !payload.lokasi ||
+    !payload.jenis_inspeksi
+  ) {
+    alert("Mohon lengkapi semua data wajib.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+
+  try {
+    const result = await api("createInspectionSchedule", payload);
+
+    closeInspectionForm();
+
+    showMessage(
+      result.message || "Jadwal inspeksi berhasil dibuat.",
+      "success"
+    );
+
+    await loadInspections();
+    await loadDashboard();
+
+  } catch(error) {
+    $("inspectionFormMessage").textContent = error.message;
+    $("inspectionFormMessage").className = "message error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Simpan Jadwal";
+  }
+});
 
 async function viewBooking(bookingId) {
   $("detailContent").innerHTML = `<div class="loading">Mengambil detail booking...</div>`;
