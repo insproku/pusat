@@ -236,6 +236,16 @@
         </div>
 
         <div class="ip-form-field">
+          <label for="ip-whatsapp">Nomor WhatsApp <span>*</span></label>
+          <input id="ip-whatsapp" name="whatsapp" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+        <div class="ip-form-field">
+          <label for="ip-email">Email <small>(opsional)</small></label>
+          <input id="ip-email" name="email" type="email" placeholder="nama@email.com" autocomplete="email">
+        </div>
+
+        <div class="ip-form-field">
           <label for="ip-location">Lokasi Properti <span>*</span></label>
           <input id="ip-location" name="location" type="text" placeholder="Contoh: Bogor, Jawa Barat" required>
         </div>
@@ -247,6 +257,16 @@
           <label><input type="radio" name="propertyType" value="Lainnya"> Lainnya</label>
         </fieldset>
 
+        <div class="ip-form-field">
+          <label for="ip-service">Jenis Layanan <span>*</span></label>
+          <select id="ip-service" name="service" required>
+            <option value="" disabled selected>Pilih layanan inspeksi</option>
+            <option value="Pre-Handover Inspection">Pre-Handover Inspection</option>
+            <option value="Property Condition Inspection">Property Condition Inspection</option>
+            <option value="Re-Inspection">Re-Inspection</option>
+          </select>
+        </div>
+
         <div class="ip-form-two-columns">
           <div class="ip-form-field">
             <label for="ip-area">Luas Bangunan (m²) <span>*</span></label>
@@ -256,11 +276,11 @@
             <label for="ip-floors">Jumlah Lantai <span>*</span></label>
             <select id="ip-floors" name="floors" required>
               <option value="" disabled selected>Pilih jumlah lantai</option>
-              <option value="1 lantai">1 lantai</option>
-              <option value="2 lantai">2 lantai</option>
-              <option value="3 lantai">3 lantai</option>
-              <option value="4 lantai">4 lantai</option>
-              <option value="5 lantai atau lebih">5 lantai atau lebih</option>
+              <option value="1">1 lantai</option>
+              <option value="2">2 lantai</option>
+              <option value="3">3 lantai</option>
+              <option value="4">4 lantai</option>
+              <option value="5">5 lantai atau lebih</option>
             </select>
           </div>
         </div>
@@ -275,10 +295,12 @@
           <textarea id="ip-question" name="question" rows="3" placeholder="Ceritakan kondisi atau hal yang ingin ditanyakan..."></textarea>
         </div>
 
+        <p id="ip-booking-status" class="ip-booking-note" role="status" aria-live="polite"></p>
+
         <button class="ip-booking-submit" type="submit">
           <span aria-hidden="true">◷</span> Konsultasi &amp; Amankan Jadwal <span aria-hidden="true">↗</span>
         </button>
-        <p class="ip-booking-note">Detail form akan dibuka di WhatsApp untuk Anda kirim. Jadwal dikonfirmasi oleh tim kami.</p>
+        <p class="ip-booking-note">Data booking akan tersimpan dan Anda akan diarahkan ke halaman pembayaran. Jadwal dikonfirmasi oleh tim kami.</p>
       </form>
     </div>
   </section>
@@ -300,38 +322,87 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("ipInspectionForm");
   if (!form) return;
 
-  form.addEventListener("submit", function (event) {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const statusEl = document.getElementById("ip-booking-status");
+
+  const API_URL =
+    "https://inspektur-properti-api.inspekturproperti.workers.dev/api/booking";
+
+  function normalizeWhatsApp(value) {
+    let digits = String(value || "").replace(/\D/g, "");
+
+    if (digits.startsWith("0")) {
+      digits = "62" + digits.slice(1);
+    } else if (digits.startsWith("8")) {
+      digits = "62" + digits;
+    }
+
+    return digits;
+  }
+
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
 
-    const data = new FormData(form);
-    const dateValue = data.get("inspectionDate");
-    const formattedDate = dateValue
-      ? new Date(dateValue + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
-      : "-";
-    const question = (data.get("question") || "").trim();
+    const formData = new FormData(form);
+    const whatsapp = normalizeWhatsApp(formData.get("whatsapp"));
 
-    const message = [
-      "Halo Inspectur Properti, saya ingin konsultasi dan mengajukan jadwal inspeksi.",
-      "",
-      "*Data Pemohon*",
-      "Nama: " + data.get("fullname"),
-      "",
-      "*Detail Properti*",
-      "Lokasi: " + data.get("location"),
-      "Jenis Properti: " + data.get("propertyType"),
-      "Luas Bangunan: " + data.get("area") + " m²",
-      "Jumlah Lantai: " + data.get("floors"),
-      "Rencana Tanggal Inspeksi: " + formattedDate,
-      "",
-      "*Pertanyaan Tambahan*",
-      question || "Tidak ada",
-      "",
-      "Mohon informasi lebih lanjut mengenai jadwal dan biaya inspeksi. Terima kasih."
-    ].join("\n");
+    if (!/^62[0-9]{8,15}$/.test(whatsapp)) {
+      statusEl.textContent = "Nomor WhatsApp tidak valid. Gunakan nomor Indonesia, contoh 081234567890.";
+      statusEl.style.color = "#c65e52";
+      return;
+    }
 
-    const whatsappUrl = "https://wa.me/6281315953328?text=" + encodeURIComponent(message);
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    const bookingData = {
+      nama: String(formData.get("fullname") || "").trim(),
+      whatsapp: whatsapp,
+      email: String(formData.get("email") || "").trim(),
+      jenisProperti: String(formData.get("propertyType") || ""),
+      lokasi: String(formData.get("location") || "").trim(),
+      luas: Number(formData.get("area")),
+      lantai: Number.parseInt(formData.get("floors"), 10),
+      layanan: String(formData.get("service") || ""),
+      tanggalInspeksi: String(formData.get("inspectionDate") || ""),
+      pesan: String(formData.get("question") || "").trim(),
+      sumberLead: "Website"
+    };
+
+    submitButton.disabled = true;
+    submitButton.style.opacity = "0.7";
+    statusEl.style.color = "#526da4";
+    statusEl.textContent = "Menyimpan booking Anda. Mohon tunggu...";
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "createBooking",
+          data: bookingData
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success || !result.bookingId) {
+        throw new Error(result.error || result.message || "Booking belum berhasil disimpan.");
+      }
+
+      statusEl.style.color = "#23845b";
+      statusEl.textContent = "Booking berhasil dibuat. Mengarahkan ke halaman pembayaran...";
+
+      const checkoutUrl = new URL("checkout.html", window.location.href);
+      checkoutUrl.searchParams.set("bookingId", result.bookingId);
+      checkoutUrl.searchParams.set("whatsapp", whatsapp);
+
+      window.location.assign(checkoutUrl.toString());
+
+    } catch (error) {
+      statusEl.style.color = "#c65e52";
+      statusEl.textContent = error.message || "Terjadi kesalahan. Silakan coba kembali.";
+      submitButton.disabled = false;
+      submitButton.style.opacity = "";
+    }
   });
 });
 </script>
