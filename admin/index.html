@@ -1,173 +1,794 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Login | Inspektur Properti</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Inspektur Properti</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root {
+  --bg:#f3f5f8;
+  --dark:#172331;
+  --sidebar:#14202d;
+  --gold:#c9a45c;
+  --text:#243244;
+  --muted:#8491a0;
+  --border:#e7ebf0;
+  --white:#fff;
+  --green:#16865b;
+  --red:#d34c4c;
+  --blue:#3978bd;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
 
-  <style>
-    * { box-sizing: border-box; }
+/* LOGIN */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:#14202d}
+.login-card{width:100%;max-width:420px;background:white;border-radius:18px;padding:38px 28px;text-align:center}
+.login-card h1{font-size:22px;margin:12px 0}
+.login-card p{color:var(--muted);font-size:14px;line-height:1.6}
+#googleButton{display:flex;justify-content:center;margin:25px 0}
+#loginStatus{font-size:13px;color:var(--muted);line-height:1.5}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #101820;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      padding: 20px;
-    }
+/* DASHBOARD */
+.app{min-height:100vh;display:flex}
+.sidebar{width:245px;background:var(--sidebar);color:white;padding:24px 16px;flex-shrink:0}
+.brand{padding:4px 10px 26px;border-bottom:1px solid #33404d}
+.brand strong{font-size:17px;letter-spacing:.5px}
+.brand small{display:block;color:#a9b5c1;margin-top:7px}
+.nav-label{font-size:10px;color:#82909e;margin:26px 10px 10px;letter-spacing:1.5px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border:0;border-radius:8px;background:transparent;color:#c4cdd6;text-align:left;margin:4px 0;font-size:13px}
+.nav-btn:hover,.nav-btn.active{background:#293b4d;color:white}
+.nav-btn.active{border-left:3px solid var(--gold)}
+.sidebar-bottom{margin-top:40px;padding:12px;color:#9caab8;font-size:11px;line-height:1.6}
+.main{flex:1;min-width:0}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbar h2{font-size:17px;margin:0}
+.admin-info{display:flex;align-items:center;gap:12px;font-size:12px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e9dfca;color:#725a2d;display:grid;place-items:center;font-weight:bold}
+.content{padding:28px;max-width:1500px;margin:auto}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.page-heading h1{font-size:23px;margin:0 0 7px}
+.page-heading p{font-size:13px;color:var(--muted);margin:0}
+.btn{border:0;border-radius:7px;padding:10px 15px;font-size:12px;font-weight:bold}
+.btn-primary{background:var(--dark);color:white}
+.btn-gold{background:var(--gold);color:#172331}
+.btn-light{background:#edf1f5;color:#334255}
+.btn-success{background:#e3f5ed;color:#14784f}
+.btn-danger{background:#fdeaea;color:#b83e3e}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:25px}
+.stat{background:white;padding:20px;border:1px solid var(--border);border-radius:11px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:27px;font-weight:bold;margin:12px 0 4px}
+.stat-note{font-size:11px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--border);border-radius:11px;margin-bottom:22px;overflow:hidden}
+.panel-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h3{font-size:14px;margin:0}
+.panel-body{padding:18px 20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters input,.filters select{border:1px solid var(--border);border-radius:7px;padding:10px 12px;background:white;font-size:12px;min-width:170px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:13px 15px;border-bottom:1px solid var(--border);font-size:12px;text-align:left}
+th{background:#f8f9fb;color:#788696;font-weight:bold}
+td{color:#344255}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#eef1f5;color:#647386;font-size:10px}
+.status.lunas,.status.terkonfirmasi{background:#e1f5eb;color:#13784e}
+.status.ditolak{background:#fde8e8;color:#b53b3b}
+.status.menunggu{background:#fff3d9;color:#996d1d}
+.message{padding:13px;border-radius:8px;font-size:12px;margin-bottom:15px;display:none}
+.message.error{display:block;background:#fdeaea;color:#a42e2e}
+.message.info{display:block;background:#e8f1fc;color:#285c91}
+.message.success{display:block;background:#e4f5eb;color:#14784f}
+.section{display:none}
+.section.active{display:block}
+.pagination{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:12px;color:var(--muted)}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail-item{background:#f7f8fa;border-radius:7px;padding:12px}
+.detail-item small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+.detail-item strong{font-size:12px;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:20px;z-index:10}
+.modal.show{display:grid}
+.modal-card{background:white;border-radius:12px;width:100%;max-width:650px;max-height:85vh;overflow:auto;padding:23px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:17px}
+.close{border:0;background:#edf0f3;border-radius:50%;width:30px;height:30px}
+.form-field{margin:14px 0}
+.form-field label{font-size:12px;display:block;margin-bottom:7px}
+.form-field textarea{width:100%;min-height:85px;border:1px solid var(--border);border-radius:7px;padding:10px}
+.loading{color:var(--muted);font-size:12px;padding:25px;text-align:center}
 
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: #1c2732;
-      border: 1px solid #344351;
-      border-radius: 18px;
-      padding: 38px 28px;
-      text-align: center;
-    }
-
-    .logo {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: 23px;
-      margin: 0 0 10px;
-    }
-
-    p {
-      color: #aab7c4;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    #googleButton {
-      display: flex;
-      justify-content: center;
-      margin-top: 28px;
-    }
-
-    #status {
-      margin-top: 20px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #f5c56b;
-    }
-
-    .footer {
-      margin-top: 30px;
-      font-size: 11px;
-      color: #82909d;
-    }
-  </style>
+@media(max-width:950px){
+ .sidebar{width:205px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .app{display:block}
+ .sidebar{width:100%;padding:12px;position:sticky;top:0;z-index:5}
+ .brand{padding:5px 8px 12px}
+ .brand small{display:none}
+ .nav-label,.sidebar-bottom{display:none}
+ .nav-list{display:flex;overflow-x:auto;gap:5px;margin-top:8px}
+ .nav-btn{white-space:nowrap;width:auto;margin:0;padding:10px;font-size:11px}
+ .topbar{height:60px;padding:0 15px}
+ .content{padding:16px}
+ .stats{gap:9px}
+ .stat{padding:14px}
+ .stat-value{font-size:21px}
+ .stat-label{font-size:10px}
+ .page-heading h1{font-size:19px}
+ .detail-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
-  <main class="login-card">
-    <div class="logo">🏢</div>
 
+<!-- LOGIN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div style="font-size:38px">🏢</div>
     <h1>INSPEKTUR PROPERTI</h1>
-    <p>Admin Dashboard<br>Silakan login menggunakan akun Google admin.</p>
-
+    <p>Admin Dashboard<br>Silakan login menggunakan akun admin resmi.</p>
     <div id="googleButton"></div>
+    <div id="loginStatus">Menyiapkan login Google...</div>
+    <div style="font-size:11px;color:#9aa5b1;margin-top:28px">INSPEKTUR PROPERTI © 2026</div>
+  </div>
+</div>
 
-    <div id="status">Menyiapkan login Google...</div>
+<!-- DASHBOARD -->
+<div id="dashboardApp" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <strong>INSPEKTUR PROPERTI</strong>
+      <small>ADMIN MANAGEMENT SYSTEM</small>
+    </div>
 
-    <div class="footer">
-      INSPEKTUR PROPERTI © 2026
+    <div class="nav-label">MENU UTAMA</div>
+    <div class="nav-list">
+      <button class="nav-btn active" data-page="overview">▦ Dashboard</button>
+      <button class="nav-btn" data-page="bookings">▤ Booking</button>
+      <button class="nav-btn" data-page="payments">▣ Pembayaran</button>
+      <button class="nav-btn" data-page="inspections">⌂ Inspeksi</button>
+    </div>
+
+    <div class="sidebar-bottom">
+      INSPEKTUR PROPERTI<br>Admin Control Panel
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h2 id="pageTitle">Dashboard Overview</h2>
+      <div class="admin-info">
+        <div>
+          <strong>Administrator</strong><br>
+          <span id="adminEmail">Admin</span>
+        </div>
+        <div class="avatar">A</div>
+        <button class="btn btn-light" id="logoutBtn">Keluar</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div id="globalMessage" class="message"></div>
+
+      <!-- OVERVIEW -->
+      <section id="page-overview" class="section active">
+        <div class="page-heading">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p>Ringkasan aktivitas Inspektur Properti.</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadDashboard()">↻ Perbarui</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Total Booking</div>
+            <div class="stat-value" id="sTotal">-</div>
+            <div class="stat-note">Seluruh booking</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Booking Baru</div>
+            <div class="stat-value" id="sNew">-</div>
+            <div class="stat-note">Status baru</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Menunggu Pembayaran</div>
+            <div class="stat-value" id="sWaiting">-</div>
+            <div class="stat-note">Belum dibayar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Menunggu Verifikasi</div>
+            <div class="stat-value" id="sVerify">-</div>
+            <div class="stat-note">Perlu tindakan admin</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Pembayaran Lunas</div>
+            <div class="stat-value" id="sPaid">-</div>
+            <div class="stat-note">Transaksi lunas</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Pembayaran Ditolak</div>
+            <div class="stat-value" id="sRejected">-</div>
+            <div class="stat-note">Transaksi ditolak</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Inspeksi</div>
+            <div class="stat-value" id="sInspection">-</div>
+            <div class="stat-note">Data inspeksi</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Pendapatan</div>
+            <div class="stat-value" id="sRevenue" style="font-size:20px">-</div>
+            <div class="stat-note">Akumulasi pembayaran lunas</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Booking Terbaru</h3>
+            <button class="btn btn-light" onclick="showPage('bookings')">Lihat semua</button>
+          </div>
+          <div id="overviewBookings" class="table-wrap">
+            <div class="loading">Memuat booking...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Pembayaran Terbaru</h3>
+            <button class="btn btn-light" onclick="showPage('payments')">Lihat semua</button>
+          </div>
+          <div id="overviewPayments" class="table-wrap">
+            <div class="loading">Memuat pembayaran...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section id="page-bookings" class="section">
+        <div class="page-heading">
+          <div>
+            <h1>Manajemen Booking</h1>
+            <p>Kelola data konsumen dan permintaan inspeksi.</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadBookings()">↻ Perbarui</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Daftar Booking</h3>
+            <div class="filters">
+              <input id="bookingSearch" placeholder="Cari nama / ID / WhatsApp">
+              <select id="bookingStatus">
+                <option value="">Semua Status</option>
+                <option>Baru</option>
+                <option>Menunggu Pembayaran</option>
+                <option>Terkonfirmasi</option>
+              </select>
+              <button class="btn btn-primary" onclick="loadBookings()">Cari</button>
+            </div>
+          </div>
+          <div id="bookingTable" class="table-wrap"><div class="loading">Memuat data...</div></div>
+          <div class="pagination" id="bookingPagination"></div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section id="page-payments" class="section">
+        <div class="page-heading">
+          <div>
+            <h1>Manajemen Pembayaran</h1>
+            <p>Periksa bukti transfer dan verifikasi pembayaran.</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadPayments()">↻ Perbarui</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Daftar Transaksi</h3>
+            <div class="filters">
+              <input id="paymentSearch" placeholder="Cari Payment ID / Booking ID">
+              <select id="paymentStatus">
+                <option value="">Semua Status</option>
+                <option>Menunggu Verifikasi</option>
+                <option>Lunas</option>
+                <option>Ditolak</option>
+              </select>
+              <button class="btn btn-primary" onclick="loadPayments()">Cari</button>
+            </div>
+          </div>
+          <div id="paymentTable" class="table-wrap"><div class="loading">Memuat pembayaran...</div></div>
+        </div>
+      </section>
+
+      <!-- INSPECTIONS -->
+      <section id="page-inspections" class="section">
+        <div class="page-heading">
+          <div>
+            <h1>Manajemen Inspeksi</h1>
+            <p>Data pekerjaan dan jadwal inspeksi.</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadInspections()">↻ Perbarui</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Daftar Inspeksi</h3></div>
+          <div id="inspectionTable" class="table-wrap"><div class="loading">Memuat inspeksi...</div></div>
+        </div>
+      </section>
     </div>
   </main>
+</div>
 
-  <script>
-    const GOOGLE_CLIENT_ID = "145096294364-h7t342h9erabfqg6b8jl8vg6b0sp1oq1.apps.googleusercontent.com";
-    const API_URL =
-      "https://inspektur-properti-api.inspekturproperti.workers.dev/api/booking";
+<!-- DETAIL MODAL -->
+<div id="detailModal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Detail Booking</h3>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
 
-    function showStatus(message, color) {
-      const el = document.getElementById("status");
-      el.textContent = message;
-      if (color) el.style.color = color;
-    }
+<!-- VERIFY MODAL -->
+<div id="verifyModal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Verifikasi Pembayaran</h3>
+      <button class="close" onclick="closeVerifyModal()">×</button>
+    </div>
+    <div id="verifyInfo"></div>
+    <div class="form-field">
+      <label>Catatan Admin / Alasan Penolakan</label>
+      <textarea id="verifyNote" placeholder="Wajib diisi jika pembayaran ditolak."></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-light" onclick="closeVerifyModal()">Batal</button>
+      <button class="btn btn-danger" id="rejectBtn" onclick="submitVerification(false)">Tolak</button>
+      <button class="btn btn-success" id="approveBtn" onclick="submitVerification(true)">Setujui Pembayaran</button>
+    </div>
+  </div>
+</div>
 
-    async function handleGoogleLogin(response) {
-      showStatus("Memverifikasi akun Google...", "#f5c56b");
+<script>
+const GOOGLE_CLIENT_ID = "145096294364-h7t342h9erabfqg6b8jl8vg6b0sp1oq1.apps.googleusercontent.com";
+const API_URL = "https://inspektur-properti-api.inspekturproperti.workers.dev/api/booking";
 
-      try {
-        const result = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            action: "getAdminDashboard",
-            idToken: response.credential,
-            data: {}
-          })
-        });
+let googleIdToken = null;
+let adminEmail = "";
+let currentPage = 1;
+let currentPaymentId = "";
 
-        const data = await result.json();
+const $ = id => document.getElementById(id);
 
-        if (!result.ok || !data.success) {
-          throw new Error(
-            data.error || "Login admin gagal."
-          );
-        }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
 
-        showStatus(
-          "Login berhasil. Dashboard siap dihubungkan.",
-          "#65d99a"
-        );
+function pick(obj, keys, fallback = "-") {
+  for (const key of keys) {
+    if (obj && obj[key] !== undefined && obj[key] !== "") return obj[key];
+  }
+  return fallback;
+}
 
-        // Tahap berikutnya:
-        // Tampilkan dashboard menggunakan data.ringkasan.
+function money(value) {
+  const number = Number(String(value ?? 0).replace(/[^\d-]/g,"")) || 0;
+  return new Intl.NumberFormat("id-ID", {
+    style:"currency",currency:"IDR",maximumFractionDigits:0
+  }).format(number);
+}
 
-        console.log("Dashboard data:", data);
+function statusHTML(value) {
+  const text = String(value || "Tidak diketahui");
+  const lower = text.toLowerCase();
+  let cls = "";
+  if (lower.includes("lunas")) cls = "lunas";
+  else if (lower.includes("terkonfirmasi")) cls = "terkonfirmasi";
+  else if (lower.includes("tolak")) cls = "ditolak";
+  else if (lower.includes("menunggu")) cls = "menunggu";
+  return `<span class="status ${cls}">${escapeHTML(text)}</span>`;
+}
 
-      } catch (error) {
-        showStatus(error.message, "#ff8585");
-      }
-    }
+function showMessage(message, type="info") {
+  const el = $("globalMessage");
+  el.textContent = message;
+  el.className = "message " + type;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
-    function initializeGoogleLogin() {
-      if (!window.google || !google.accounts) {
-        showStatus("Login Google belum tersedia. Muat ulang halaman.");
-        return;
-      }
+function hideMessage() {
+  $("globalMessage").className = "message";
+}
 
-      google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: handleGoogleLogin
-      });
+async function api(action, data={}) {
+  if (!googleIdToken) throw new Error("Sesi admin berakhir. Silakan login kembali.");
 
-      google.accounts.id.renderButton(
-        document.getElementById("googleButton"),
-        {
-          theme: "outline",
-          size: "large",
-          shape: "rectangular",
-          text: "signin_with",
-          width: 280
-        }
-      );
+  const response = await fetch(API_URL, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      action,
+      idToken:googleIdToken,
+      data
+    })
+  });
 
-      showStatus("Silakan login dengan Google.", "#65d99a");
-    }
+  const result = await response.json();
 
-    window.addEventListener("load", () => {
-      const checkGoogle = setInterval(() => {
-        if (window.google && google.accounts) {
-          clearInterval(checkGoogle);
-          initializeGoogleLogin();
-        }
-      }, 300);
+  if (!response.ok || result.success === false) {
+    throw new Error(result.error || result.message || "Permintaan gagal.");
+  }
+
+  return result;
+}
+
+function initializeGoogle() {
+  if (!window.google?.accounts?.id) {
+    $("loginStatus").textContent = "Google Sign-In belum tersedia. Muat ulang halaman.";
+    return;
+  }
+
+  google.accounts.id.initialize({
+    client_id:GOOGLE_CLIENT_ID,
+    callback:handleGoogleLogin
+  });
+
+  google.accounts.id.renderButton($("googleButton"), {
+    theme:"outline",
+    size:"large",
+    shape:"rectangular",
+    text:"signin_with",
+    width:280
+  });
+
+  $("loginStatus").textContent = "Silakan login dengan akun admin.";
+}
+
+async function handleGoogleLogin(response) {
+  $("loginStatus").textContent = "Memverifikasi akun admin...";
+
+  try {
+    googleIdToken = response.credential;
+
+    const result = await api("getAdminDashboard", {});
+
+    adminEmail = result.data?.admin || "Administrator";
+
+    $("adminEmail").textContent = adminEmail;
+    $("loginScreen").classList.add("hidden");
+    $("dashboardApp").classList.remove("hidden");
+
+    await loadDashboard();
+  } catch(error) {
+    googleIdToken = null;
+    $("loginStatus").textContent = error.message;
+  }
+}
+
+function logout() {
+  googleIdToken = null;
+  adminEmail = "";
+  $("dashboardApp").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  $("loginStatus").textContent = "Silakan login kembali.";
+  if (window.google?.accounts?.id) {
+    google.accounts.id.disableAutoSelect();
+  }
+}
+
+$("logoutBtn").addEventListener("click", logout);
+
+function showPage(page) {
+  hideMessage();
+
+  document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+  $("page-" + page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(el => {
+    el.classList.toggle("active", el.dataset.page === page);
+  });
+
+  const titles = {
+    overview:"Dashboard Overview",
+    bookings:"Manajemen Booking",
+    payments:"Manajemen Pembayaran",
+    inspections:"Manajemen Inspeksi"
+  };
+  $("pageTitle").textContent = titles[page] || "Dashboard";
+
+  if (page === "bookings") loadBookings();
+  if (page === "payments") loadPayments();
+  if (page === "inspections") loadInspections();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => showPage(btn.dataset.page));
+});
+
+async function loadDashboard() {
+  try {
+    const result = await api("getAdminDashboard", {});
+    const data = result.data || {};
+    const r = data.ringkasan || {};
+
+    $("sTotal").textContent = r.total_booking ?? 0;
+    $("sNew").textContent = r.booking_baru ?? 0;
+    $("sWaiting").textContent = r.menunggu_pembayaran ?? 0;
+    $("sVerify").textContent = r.menunggu_verifikasi ?? 0;
+    $("sPaid").textContent = r.lunas ?? 0;
+    $("sRejected").textContent = r.ditolak ?? 0;
+    $("sInspection").textContent = r.total_inspeksi ?? 0;
+    $("sRevenue").textContent = money(r.total_pendapatan ?? 0);
+
+    renderBookingTable("overviewBookings", data.booking_terbaru || [], true);
+    renderPaymentTable("overviewPayments", data.pembayaran_terbaru || [], true);
+
+    hideMessage();
+  } catch(error) {
+    showMessage("Gagal memuat dashboard: " + error.message, "error");
+  }
+}
+
+function renderBookingTable(containerId, rows, compact=false) {
+  if (!rows.length) {
+    $(containerId).innerHTML = `<div class="empty">Belum ada data booking.</div>`;
+    return;
+  }
+
+  let html = `<table><thead><tr>
+    <th>ID Booking</th><th>Nama Konsumen</th><th>WhatsApp</th>
+    <th>Status</th>${compact?"":"<th>Aksi</th>"}
+  </tr></thead><tbody>`;
+
+  rows.forEach(row => {
+    const id = pick(row, ["ID Booking","booking_id","id_booking"]);
+    html += `<tr>
+      <td>${escapeHTML(id)}</td>
+      <td>${escapeHTML(pick(row,["Nama Lengkap","nama_lengkap","nama"]))}</td>
+      <td>${escapeHTML(pick(row,["Nomor WhatsApp","whatsapp","nomor_whatsapp"]))}</td>
+      <td>${statusHTML(pick(row,["Status Booking","status_booking"]))}</td>
+      ${compact?"":`<td><button class="btn btn-light" onclick="viewBooking('${escapeHTML(id)}')">Detail</button></td>`}
+    </tr>`;
+  });
+
+  html += "</tbody></table>";
+  $(containerId).innerHTML = html;
+}
+
+function renderPaymentTable(containerId, rows, compact=false) {
+  if (!rows.length) {
+    $(containerId).innerHTML = `<div class="empty">Belum ada data pembayaran.</div>`;
+    return;
+  }
+
+  let html = `<table><thead><tr>
+    <th>Payment ID</th><th>Booking ID</th><th>Nominal</th>
+    <th>Status</th>${compact?"":"<th>Bukti Transfer</th><th>Aksi</th>"}
+  </tr></thead><tbody>`;
+
+  rows.forEach(row => {
+    const id = pick(row,["payment_id","Payment ID"]);
+    const bookingId = pick(row,["booking_id","ID Booking"]);
+    const status = pick(row,["status_pembayaran","Status Pembayaran"]);
+    const amount = pick(row,["jumlah_transfer","nominal","Jumlah Transfer"],"0");
+    const proof = pick(row,["link_bukti_transfer","url_bukti_transfer","bukti_transfer","file_url"],"");
+
+    html += `<tr>
+      <td>${escapeHTML(id)}</td>
+      <td>${escapeHTML(bookingId)}</td>
+      <td>${escapeHTML(money(amount))}</td>
+      <td>${statusHTML(status)}</td>
+      ${compact?"":`
+        <td>${proof && proof !== "-" ? `<a href="${escapeHTML(proof)}" target="_blank" rel="noopener">Lihat bukti</a>`:"-"}</td>
+        <td>${String(status).toLowerCase()==="menunggu verifikasi"
+          ? `<button class="btn btn-gold" onclick="openVerify('${escapeHTML(id)}','${escapeHTML(bookingId)}')">Verifikasi</button>`
+          : "-"}</td>`}
+    </tr>`;
+  });
+
+  html += "</tbody></table>";
+  $(containerId).innerHTML = html;
+}
+
+async function loadBookings() {
+  $("bookingTable").innerHTML = `<div class="loading">Memuat booking...</div>`;
+  try {
+    const result = await api("getAdminBookings", {
+      keyword:$("bookingSearch").value,
+      status:$("bookingStatus").value,
+      page:currentPage,
+      limit:20
     });
-  </script>
+
+    renderBookingTable("bookingTable", result.data || []);
+    const p = result.pagination || {};
+    $("bookingPagination").innerHTML = `
+      <span>Total: ${p.total ?? 0} booking</span>
+      <div>
+        <button class="btn btn-light" ${currentPage<=1?"disabled":""} onclick="changeBookingPage(-1)">Sebelumnya</button>
+        <span style="margin:0 8px">${p.page ?? currentPage} / ${p.total_pages ?? 1}</span>
+        <button class="btn btn-light" ${currentPage>=(p.total_pages||1)?"disabled":""} onclick="changeBookingPage(1)">Berikutnya</button>
+      </div>`;
+  } catch(error) {
+    $("bookingTable").innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+function changeBookingPage(delta) {
+  currentPage = Math.max(1,currentPage+delta);
+  loadBookings();
+}
+
+async function loadPayments() {
+  $("paymentTable").innerHTML = `<div class="loading">Memuat pembayaran...</div>`;
+  try {
+    const result = await api("getAdminPayments", {
+      keyword:$("paymentSearch").value,
+      status:$("paymentStatus").value
+    });
+    renderPaymentTable("paymentTable", result.data || []);
+  } catch(error) {
+    $("paymentTable").innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+async function loadInspections() {
+  $("inspectionTable").innerHTML = `<div class="loading">Memuat inspeksi...</div>`;
+  try {
+    const result = await api("getAdminInspections", {});
+    const rows = result.data || [];
+
+    if (!rows.length) {
+      $("inspectionTable").innerHTML = `<div class="empty">Belum ada data inspeksi.</div>`;
+      return;
+    }
+
+    const headers = Object.keys(rows[0]);
+    let html = "<table><thead><tr>";
+    headers.forEach(h => html += `<th>${escapeHTML(h)}</th>`);
+    html += "</tr></thead><tbody>";
+
+    rows.forEach(row => {
+      html += "<tr>";
+      headers.forEach(h => html += `<td>${escapeHTML(row[h])}</td>`);
+      html += "</tr>";
+    });
+
+    html += "</tbody></table>";
+    $("inspectionTable").innerHTML = html;
+  } catch(error) {
+    $("inspectionTable").innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+async function viewBooking(bookingId) {
+  $("detailContent").innerHTML = `<div class="loading">Mengambil detail booking...</div>`;
+  $("detailModal").classList.add("show");
+
+  try {
+    const result = await api("getAdminBookingDetail", {booking_id:bookingId});
+    const d = result.data || {};
+    const booking = d.booking || {};
+
+    let html = `<div class="detail-grid">`;
+    Object.entries(booking).forEach(([key,value]) => {
+      html += `<div class="detail-item"><small>${escapeHTML(key)}</small><strong>${escapeHTML(value)}</strong></div>`;
+    });
+    html += "</div>";
+
+    html += `<h4>Riwayat Pembayaran</h4>`;
+    html += renderDetailList(d.pembayaran || []);
+
+    html += `<h4>Data Inspeksi</h4>`;
+    html += renderDetailList(d.inspeksi || []);
+
+    html += `<h4>Follow-up</h4>`;
+    html += renderDetailList(d.followup || []);
+
+    $("detailContent").innerHTML = html;
+  } catch(error) {
+    $("detailContent").innerHTML = `<div class="message error">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+function renderDetailList(rows) {
+  if (!rows.length) return `<p style="font-size:12px;color:#8491a0">Belum ada data.</p>`;
+
+  return rows.map(row => {
+    return `<div class="detail-item" style="margin:8px 0">` +
+      Object.entries(row).map(([k,v]) =>
+        `<div style="font-size:12px;margin:5px 0"><strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}</div>`
+      ).join("") +
+      `</div>`;
+  }).join("");
+}
+
+function closeModal() {
+  $("detailModal").classList.remove("show");
+}
+
+function openVerify(paymentId, bookingId) {
+  currentPaymentId = paymentId;
+  $("verifyInfo").innerHTML = `
+    <div class="detail-item">
+      <small>Payment ID</small><strong>${escapeHTML(paymentId)}</strong>
+    </div>
+    <div class="detail-item" style="margin-top:8px">
+      <small>Booking ID</small><strong>${escapeHTML(bookingId)}</strong>
+    </div>`;
+  $("verifyNote").value = "";
+  $("verifyModal").classList.add("show");
+}
+
+function closeVerifyModal() {
+  $("verifyModal").classList.remove("show");
+  currentPaymentId = "";
+}
+
+async function submitVerification(approved) {
+  const note = $("verifyNote").value.trim();
+
+  if (!approved && !note) {
+    alert("Alasan penolakan wajib diisi.");
+    return;
+  }
+
+  if (!confirm(approved
+    ? "Setujui pembayaran ini?"
+    : "Tolak pembayaran ini?")) return;
+
+  $("approveBtn").disabled = true;
+  $("rejectBtn").disabled = true;
+
+  try {
+    const result = await api("verifyPaymentFromDashboard", {
+      payment_id:currentPaymentId,
+      approved:approved,
+      note:note
+    });
+
+    closeVerifyModal();
+    showMessage(result.message || "Verifikasi berhasil.", "success");
+
+    await loadPayments();
+    await loadDashboard();
+
+  } catch(error) {
+    alert("Verifikasi gagal: " + error.message);
+  } finally {
+    $("approveBtn").disabled = false;
+    $("rejectBtn").disabled = false;
+  }
+}
+
+window.addEventListener("load", () => {
+  const wait = setInterval(() => {
+    if (window.google?.accounts?.id) {
+      clearInterval(wait);
+      initializeGoogle();
+    }
+  },300);
+
+  setTimeout(() => {
+    clearInterval(wait);
+    if (!window.google?.accounts?.id) {
+      $("loginStatus").textContent = "Google Sign-In gagal dimuat. Periksa koneksi dan muat ulang.";
+    }
+  },10000);
+});
+</script>
+
 </body>
 </html>
