@@ -999,3 +999,91 @@ body.home-page h6 { line-height: 1.5; }
     font-size: 14px !important;
   }
 }
+
+/* =========================================
+   SECTION 04 - INSPECTION REPORT
+   EDITORIAL TWO COLUMN LAYOUT
+========================================= */
+
+.ip-report,
+.ip-report * {
+  box-sizing: border-box;
+}
+
+.ip-report {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+}
+
+.ip-report-copy {
+  width: 100%;
+  max-width: 560px;
+  align-self: center;
+}
+
+.ip-report-copy h2 {
+  margin-top: 0;
+}
+
+.ip-report-copy p {
+  max-width: 540px;
+}
+
+.ip-report-visual {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  align-self: center;
+}
+
+.ip-report-sheet {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+.ip-report-note {
+  position: absolute;
+  right: -12px;
+  bottom: -22px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .ip-report {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .ip-report-note {
+    right: 0;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 680px) {
+  .ip-report {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ip-report-copy {
+    max-width: 100%;
+  }
+
+  .ip-report-visual {
+    width: 100%;
+  }
+
+  .ip-report-sheet {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .ip-report-note {
+    right: 0;
+    bottom: -16px;
+  }
+}
