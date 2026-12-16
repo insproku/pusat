@@ -60,6 +60,46 @@
     @media (max-width: 560px) { .ip-inspection-booking { padding: 48px 18px; gap: 28px; } .ip-booking-panel { padding: 24px 18px; border-radius: 14px; } .ip-form-two-columns { grid-template-columns: 1fr; gap: 20px; } .ip-property-type { gap: 12px 16px; } .ip-booking-info > h2 { font-size: 34px; } }
   </style>
 
+
+  <style id="homepage-narrative-size-uniform">
+    /* Narasi seluruh halaman mengikuti ukuran deskripsi Hero */
+    .home-page main p,
+    .home-page footer > p,
+    .home-page .ip-proofbar small,
+    .home-page .ip-service-list small {
+      font-size: clamp(16px, 1.2vw, 18px);
+      line-height: 1.75;
+    }
+
+    /* Elemen navigasi, label, statistik, dan form tetap proporsional */
+    .home-page .ip-kicker,
+    .home-page .ip-section-label,
+    .home-page .ip-hero-assurance,
+    .home-page .ip-hero-caption,
+    .home-page .ip-hero-stats span,
+    .home-page .ip-booking-eyebrow,
+    .home-page .ip-booking-panel-heading p,
+    .home-page .ip-form-field label,
+    .home-page .ip-form-field legend,
+    .home-page .ip-form-field label small,
+    .home-page .ip-property-type label,
+    .home-page .ip-booking-note,
+    .home-page .home-footer small,
+    .home-page .home-footer .footer-links {
+      font-size: revert;
+    }
+
+    @media (max-width: 700px) {
+      .home-page main p,
+      .home-page footer > p,
+      .home-page .ip-proofbar small,
+      .home-page .ip-service-list small {
+        font-size: 13px;
+        line-height: 1.75;
+      }
+    }
+  </style>
+
 </head>
 <body class="home-page">
 <header class="site-header home-header">
