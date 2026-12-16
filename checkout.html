@@ -462,6 +462,20 @@ input[type="file"] { cursor: pointer; }
           </div>
         </section>
 
+        <section class="card" id="trackingShareCard" style="display:none;">
+          <h2 class="card-title">Simpan Link Tracking</h2>
+          <p class="small-note" style="margin-top:0;">
+            Simpan tautan ini agar Anda dapat memantau status booking dan pembayaran kapan saja.
+          </p>
+          <a class="btn" id="sendTrackingWhatsApp" href="#" target="_blank"
+             rel="noopener noreferrer" style="text-align:center;text-decoration:none;margin-top:16px;">
+            KIRIM LINK TRACKING KE WHATSAPP SAYA
+          </a>
+          <p class="small-note">
+            WhatsApp akan terbuka dengan pesan yang sudah disiapkan. Tekan tombol Kirim di WhatsApp untuk menyimpan pesan tersebut.
+          </p>
+        </section>
+
         <section class="card">
           <h2 class="card-title">Informasi Penting</h2>
           <p class="small-note">
@@ -489,6 +503,7 @@ const API_URL =
 const params = new URLSearchParams(window.location.search);
 const bookingId = params.get("bookingId");
 const whatsapp = params.get("whatsapp");
+const trackingToken = params.get("trackingToken");
 
 let checkoutData = null;
 let selectedBank = null;
@@ -505,6 +520,26 @@ function showStatus(message, type) {
   const el = document.getElementById("pageStatus");
   el.className = "status " + type;
   el.textContent = message;
+}
+
+function setupTrackingWhatsApp() {
+  if (!trackingToken || !whatsapp) return;
+
+  const phone = String(whatsapp).replace(/\\D/g, "");
+  if (!/^62[0-9]{8,15}$/.test(phone)) return;
+
+  const trackingUrl = new URL("https://inspekturproperti.id/tracking/");
+  trackingUrl.searchParams.set("token", trackingToken);
+
+  const message =
+    "Halo, saya ingin menyimpan link tracking booking Inspektur Properti saya.\\n\\n" +
+    "Nomor Booking: " + bookingId + "\\n" +
+    "Link Tracking: " + trackingUrl.toString() + "\\n\\n" +
+    "Simpan pesan ini agar saya mudah mengecek status booking dan pembayaran.";
+
+  const button = document.getElementById("sendTrackingWhatsApp");
+  button.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+  document.getElementById("trackingShareCard").style.display = "block";
 }
 
 async function apiRequest(action, data) {
@@ -640,6 +675,7 @@ async function loadCheckout() {
     rupiah(result.harga.total);
 
   displayBanks(result.banks || []);
+  setupTrackingWhatsApp();
 
   if (b.statusPembayaran === "Lunas") {
     showStatus("Pembayaran booking ini sudah lunas.", "success");
