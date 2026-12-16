@@ -1,0 +1,246 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171817">
+<title>Tracking Booking | Inspektur Properti</title>
+<style>
+@font-face{font-family:Montserrat;src:url('../assets/fonts/Montserrat-Variable.ttf');font-weight:100 900}
+@font-face{font-family:Michroma;src:url('../assets/fonts/Michroma-Regular.ttf')}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4f0;color:#20211f;font-family:Montserrat,Arial,sans-serif}
+header{background:#171817;color:white;padding:20px;border-bottom:3px solid #c7a75d}
+.top{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:13px Michroma,sans-serif;letter-spacing:.06em}
+.brand small{display:block;font:9px Montserrat,sans-serif;color:#bbb;letter-spacing:.15em}
+header a{color:#e3c77f;text-decoration:none;font-size:12px}
+main{width:min(100% - 32px,760px);margin:45px auto 65px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#9b7c3e;font-weight:800}
+h1{font:400 clamp(22px,4vw,32px)/1.5 Michroma,sans-serif;margin:10px 0}
+.intro{font-size:13px;color:#72766f;line-height:1.8;margin-bottom:28px}
+.panel{background:white;border:1px solid #e7e5de;border-radius:15px;padding:25px;margin-bottom:18px;box-shadow:0 10px 30px #00000008}
+.notice{padding:17px;border-radius:10px;background:#f8f5ec;color:#66552f;font-size:13px;line-height:1.7}
+.notice.error{background:#fff1ef;color:#9c4038}
+.notice.loading{background:#eef2f8;color:#405b8c}
+.hidden{display:none!important}
+.booking-head{display:flex;justify-content:space-between;gap:15px;padding-bottom:20px;border-bottom:1px solid #e7e5de}
+.booking-head small{display:block;color:#92958e;font-size:10px;margin-bottom:7px}
+.booking-id{font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:8px 12px;border-radius:30px;background:#f8f2e4;color:#98752e;font-size:11px;font-weight:800;height:max-content}
+.pill.done{background:#eaf5ef;color:#25835d}
+.pill.bad{background:#fff0ee;color:#bd5b51}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:23px 0}
+.detail label{display:block;color:#92958e;font-size:10px;margin-bottom:7px;text-transform:uppercase;letter-spacing:.08em}
+.detail strong{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.amount{border-top:1px solid #e7e5de;padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+.amount span{font-size:12px;color:#72766f}.amount strong{font-size:20px}
+.section-title{font-size:13px;margin:0 0 22px}
+.timeline{list-style:none;padding:0;margin:0}
+.step{position:relative;display:grid;grid-template-columns:25px 1fr;gap:13px;padding-bottom:23px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child):after{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#e6e4dd}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid #d8d6ce;display:grid;place-items:center;background:white;color:#999;font-size:11px;z-index:1}
+.step.complete .dot{background:#25835d;border-color:#25835d;color:white}
+.step.current .dot{border-color:#c7a75d;color:#98752e}
+.step strong{font-size:12px;display:block;margin:3px 0 5px}
+.step p{font-size:11px;color:#72766f;line-height:1.7;margin:0}
+.payment-item{padding:14px;border:1px solid #e7e5de;border-radius:9px;font-size:12px;margin-bottom:9px}
+.payment-item span{color:#72766f}
+.actions{text-align:center;margin-top:20px}
+button{border:1px solid #d7d2c4;background:white;border-radius:30px;padding:12px 18px;font:700 11px Montserrat;cursor:pointer}
+button:disabled{opacity:.5}
+footer{text-align:center;color:#92958e;font-size:10px;padding:0 20px 30px}
+@media(max-width:560px){
+ header{padding:17px}.brand{font-size:11px}
+ main{margin-top:32px}.panel{padding:19px}
+ .booking-head{display:block}.pill{margin-top:12px}
+ .details{gap:18px 12px}.detail strong{font-size:12px}
+ .amount strong{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">INSPEKTUR PROPERTI
+   <small>INDEPENDENT PROPERTY INSPECTION</small>
+  </div>
+  <a href="../index.html">Kembali ke website ↗</a>
+ </div>
+</header>
+
+<main>
+ <p class="eyebrow">BOOKING STATUS / PRIVATE TRACKING</p>
+ <h1>Pantau Booking Anda</h1>
+ <p class="intro">Pantau informasi booking dan pembayaran layanan Inspektur Properti melalui tautan tracking pribadi Anda.</p>
+
+ <div id="message" class="notice loading" role="status">Memuat informasi booking...</div>
+
+ <section id="bookingPanel" class="panel hidden">
+  <div class="booking-head">
+   <div><small>NOMOR BOOKING</small><div id="bookingId" class="booking-id">—</div></div>
+   <span id="bookingStatus" class="pill">Memuat...</span>
+  </div>
+  <div class="details">
+   <div class="detail"><label>Nama Pemesan</label><strong id="customerName">—</strong></div>
+   <div class="detail"><label>Layanan</label><strong id="serviceName">—</strong></div>
+   <div class="detail"><label>Tanggal Inspeksi</label><strong id="inspectionDate">—</strong></div>
+   <div class="detail"><label>Status Pembayaran</label><strong id="paymentStatus">—</strong></div>
+  </div>
+  <div class="amount"><span>Total Tagihan</span><strong id="totalAmount">—</strong></div>
+ </section>
+
+ <section id="timelinePanel" class="panel hidden">
+  <h2 class="section-title">Perjalanan Booking</h2>
+  <ol id="timeline" class="timeline"></ol>
+ </section>
+
+ <section id="paymentsPanel" class="panel hidden">
+  <h2 class="section-title">Riwayat Pembayaran</h2>
+  <div id="paymentList"></div>
+ </section>
+
+ <div id="refreshWrap" class="actions hidden">
+  <button id="refreshButton" type="button">↻ Perbarui Status</button>
+ </div>
+</main>
+
+<footer>© <span id="year"></span> Inspektur Properti</footer>
+
+<script>
+(function(){
+ const API_URL="https://inspektur-properti-api.inspekturproperti.workers.dev/api/booking";
+ const token=new URLSearchParams(location.search).get("token");
+ const $=id=>document.getElementById(id);
+ const message=$("message");
+ const refresh=$("refreshButton");
+ $("year").textContent=new Date().getFullYear();
+
+ function showMessage(text,type){
+  message.textContent=text;
+  message.className="notice "+(type||"");
+ }
+ function safe(v,fallback="—"){
+  return v===null||v===undefined||v===""?fallback:String(v);
+ }
+ function dateText(v){
+  if(!v)return "Belum ditentukan";
+  const d=new Date(v);
+  if(Number.isNaN(d.getTime()))return String(v);
+  return new Intl.DateTimeFormat("id-ID",{
+   day:"numeric",month:"long",year:"numeric"
+  }).format(d);
+ }
+ function rupiah(v){
+  return new Intl.NumberFormat("id-ID",{
+   style:"currency",currency:"IDR",maximumFractionDigits:0
+  }).format(Number(v||0));
+ }
+ function stageOf(b){
+  const p=String(b.statusPembayaran||"").toLowerCase();
+  const s=String(b.statusBooking||"").toLowerCase();
+  if(p.includes("ditolak")||s.includes("ditolak"))return -1;
+  if(p.includes("lunas")||p.includes("terkonfirmasi")||
+     s.includes("terkonfirmasi"))return 2;
+  if(p.includes("verifikasi")||s.includes("verifikasi"))return 1;
+  return 0;
+ }
+ function renderTimeline(b){
+  const stage=stageOf(b);
+  const labels=[
+   ["Booking Dibuat","Data booking Anda telah tercatat di sistem."],
+   ["Menunggu Verifikasi Pembayaran","Bukti pembayaran telah diterima dan menunggu pemeriksaan tim kami."],
+   ["Pembayaran Terkonfirmasi","Pembayaran telah dikonfirmasi. Tim kami akan menghubungi Anda terkait persiapan inspeksi."]
+  ];
+  let html=labels.map((item,i)=>{
+   const complete=stage>=i;
+   const current=stage===i;
+   return '<li class="step '+(complete?"complete ":"")+
+    (current?"current":"")+'"><span class="dot">'+
+    (complete?"✓":i+1)+'</span><div><strong>'+item[0]+
+    '</strong><p>'+item[1]+'</p></div></li>';
+  }).join("");
+  if(stage===-1){
+   html+='<li class="step current"><span class="dot">!</span><div>'+
+    '<strong>Pembayaran Perlu Diperbaiki</strong>'+
+    '<p>Silakan hubungi tim Inspektur Properti untuk informasi tindak lanjut.</p>'+
+    '</div></li>';
+  }
+  $("timeline").innerHTML=html;
+ }
+ function renderPayments(payments){
+  if(!Array.isArray(payments)||!payments.length){
+   $("paymentList").innerHTML='<div class="notice">Belum ada bukti pembayaran yang tercatat.</div>';
+   return;
+  }
+  $("paymentList").innerHTML=payments.map(p=>{
+   const status=safe(p.statusPembayaran||p.status_pembayaran,"Dalam proses");
+   const date=dateText(p.tanggalBayar||p.tanggal_bayar);
+   return '<div class="payment-item"><strong>'+status+
+    '</strong><br><span>'+date+'</span></div>';
+  }).join("");
+ }
+ async function load(){
+  if(!token){
+   showMessage("Tautan tracking tidak lengkap. Silakan buka tautan pribadi yang diberikan setelah booking dibuat.","error");
+   return;
+  }
+  refresh.disabled=true;
+  showMessage("Mengambil status booking terbaru...","loading");
+  try{
+   const response=await fetch(API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     action:"getBookingTracking",
+     data:{token:token}
+    })
+   });
+   const result=await response.json();
+   if(!response.ok||!result.success||!result.booking){
+    throw new Error(result.error||result.message||
+     "Data booking tidak ditemukan atau tautan tidak valid.");
+   }
+   const b=result.booking;
+   $("bookingId").textContent=safe(b.bookingId);
+   $("customerName").textContent=safe(b.nama);
+   $("serviceName").textContent=safe(b.layanan);
+   $("inspectionDate").textContent=dateText(b.tanggalInspeksi);
+   $("paymentStatus").textContent=safe(b.statusPembayaran,"Menunggu Pembayaran");
+   $("totalAmount").textContent=rupiah(b.totalTagihan);
+
+   const status=safe(b.statusBooking,"Menunggu Pembayaran");
+   const statusEl=$("bookingStatus");
+   statusEl.textContent=status;
+   statusEl.className="pill "+(
+    status.toLowerCase().includes("ditolak")?"bad":
+    (status.toLowerCase().includes("lunas")||
+     status.toLowerCase().includes("terkonfirmasi")?"done":"")
+   );
+
+   renderTimeline(b);
+   renderPayments(result.payments||[]);
+   message.classList.add("hidden");
+   $("bookingPanel").classList.remove("hidden");
+   $("timelinePanel").classList.remove("hidden");
+   $("paymentsPanel").classList.remove("hidden");
+   $("refreshWrap").classList.remove("hidden");
+  }catch(err){
+   showMessage(err.message||"Terjadi kendala saat mengambil data.","error");
+   $("bookingPanel").classList.add("hidden");
+   $("timelinePanel").classList.add("hidden");
+   $("paymentsPanel").classList.add("hidden");
+   $("refreshWrap").classList.remove("hidden");
+  }finally{
+   refresh.disabled=false;
+   refresh.textContent="↻ Perbarui Status";
+  }
+ }
+ refresh.addEventListener("click",load);
+ load();
+})();
+</script>
+</body>
+</html>
