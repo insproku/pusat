@@ -225,7 +225,8 @@ label {
 
 input[type="text"],
 input[type="date"],
-input[type="file"] {
+input[type="file"],
+select {
   width: 100%;
   border: 1px solid var(--border);
   background: #111;
@@ -403,6 +404,22 @@ input[type="file"] { cursor: pointer; }
               <label for="senderName">Nama Pengirim</label>
               <input id="senderName" type="text"
                 placeholder="Nama pemilik rekening pengirim" required>
+            </div>
+
+            <div class="field">
+              <label for="senderBank">Bank Pengirim</label>
+              <select id="senderBank" required>
+                <option value="">Pilih bank asal transfer</option>
+                <option value="BCA">BCA</option>
+                <option value="MANDIRI">Mandiri</option>
+                <option value="BNI">BNI</option>
+                <option value="BRI">BRI</option>
+                <option value="BTN">BTN</option>
+                <option value="CIMB NIAGA">CIMB Niaga</option>
+                <option value="DANAMON">Danamon</option>
+                <option value="PERMATA">Permata Bank</option>
+                <option value="BANK LAINNYA">Bank lainnya</option>
+              </select>
             </div>
 
             <div class="field">
@@ -696,6 +713,7 @@ document.getElementById("paymentForm").addEventListener(
         bookingId,
         whatsapp,
         bank: selectedBank,
+        bankPengirim: document.getElementById("senderBank").value,
         tanggalBayar: document.getElementById("paymentDate").value,
         namaPengirim: document.getElementById("senderName").value,
         jumlahTransfer: checkoutData.harga.total,
