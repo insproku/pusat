@@ -395,6 +395,11 @@ document.addEventListener("DOMContentLoaded", function () {
       checkoutUrl.searchParams.set("bookingId", result.bookingId);
       checkoutUrl.searchParams.set("whatsapp", whatsapp);
 
+      // Teruskan token tracking privat yang dibuat saat booking.
+      if (result.trackingToken) {
+        checkoutUrl.searchParams.set("trackingToken", result.trackingToken);
+      }
+
       window.location.assign(checkoutUrl.toString());
 
     } catch (error) {
